@@ -1,0 +1,64 @@
+# Tablebranch
+
+Prepare the next TRPG session from a GM’s existing notes, check a change for one team, and reread the exact local handouts before sharing. Keep actual events and disclosures for the next session. Tablebranch 0.1.0a1 runs offline on Python 3.12+ with no runtime dependencies.
+
+## Try the original Korean mystery
+
+From the source checkout, or install a locally built wheel with `python -m pip install --no-index --no-deps PATH_TO_WHEEL`:
+
+```sh
+python -m pip install .
+tablebranch capabilities
+tablebranch demo fog-harbor
+```
+
+Use a new output directory. The demo writes a SQLite campaign, separate common and individual session 4 folders, and the session 5 common folder. In session 4 the absent key holder blocks one table. A confirmed preparation offers a conditional route. The other table can still enter with its key. The example records an actual permit issue, restarts from the saved database, corrects a disclosure, and creates a third clean team. All people, notes and events in the example are fictional.
+
+```sh
+tablebranch --db fog-harbor/campaign.sqlite list
+tablebranch --db fog-harbor/campaign.sqlite inspect team.json
+tablebranch --db fog-harbor/campaign.sqlite gm-brief team.json
+```
+
+Save `{"team":"heron"}` as `team.json`. `inspect` is GM-only and includes history and diagnostics. The demo’s `fog-harbor/session-04-common/` can be read without the database. After session 5, those files are historical.
+
+## For agents
+
+- **한국어** · “결석자가 열쇠를 가진 팀의 다음 회차만 준비해 줘.” 먼저 `tablebranch capabilities`, 자체 예제는 `tablebranch demo fog-harbor`. 원고·메모의 출처와 수신자를 검토한 뒤 명시적 조건을 입력한다. 외부 발송·자동 룰북 판정은 지원하지 않는다. [이용 흐름](docs/planning/session-walkthrough.md)
+- **English** · “Prepare next session for the team whose key holder is absent.” Start with `tablebranch capabilities` and `tablebranch demo fog-harbor`. Preserve the original and prepare local recipient-specific text. Live VTT and automatic delivery are outside this release.
+- **日本語** · 「鍵を持つ人が欠席する卓だけ、次回の準備をして。」最初に `tablebranch capabilities` と `tablebranch demo fog-harbor`。根拠と配布先を確認し、ローカルで受取人別のテキストを作成する。外部送信や画像内の秘密の判定には対応しない。
+
+CLI commands and `Project.run()` use the same operation names and JSON-shaped inputs. Pass a UTF-8 file after the operation or `-` for standard input. CLI stdout is JSON with `ok`, and failures exit 2 with a structured error. Successful operations return the current scope, status or result and applicable next operations. Examples and field details are in the [operation reference](docs/operations.md).
+
+```python
+from tablebranch import Project
+
+campaign = Project("fog-harbor/campaign.sqlite")
+session = campaign.run("inspect", team="heron")
+print(session["basis"]["session"])
+print(session["team"]["inventory"])
+```
+
+## Changes in 0.1.0a1
+
+- Immutable imported manuscript revisions with line references, isolated teams and encounter preparation, team-scoped approval and rollback.
+- Declared route checks for attendance, items and expiry, character knowledge, flags, any/all conditions and repeat-state termination.
+- Local GM-reviewed document previews, approved audience-scoped plain text output, rereads, retry receipts and historical status.
+- GM-confirmed events, disclosures, corrections, and session continuation, plus source-only local GM handoff and selective route promotion.
+
+## Security and scope
+
+The SQLite database, CLI, previews and GM handoff are trusted GM-side resources. Keep those files and client logs private. Give participants only the contents of their own verified packet. A packet path has no authentication, and local filesystem access remains governed by the operating system. Check the current status before manual delivery. Historical content can be reread and compared, and the tool cannot recall content already delivered by a person.
+
+Intake recognizes explicit text labels and preserves the rest for GM/Agent review. It does not infer ownership, sender intent, character knowledge or permission from free prose. Model requirements explicitly, with supplied scene and object IDs. Route analysis is bounded, uses a fixed in-game clock for each search and models monotone item issuance, not arbitrary play or all dice outcomes. General circular possibilities can remain unresolved. Conditions, hints and allowed recipients still need a GM’s review. Detection covers explicit deny phrases, prohibited link markup, unsupported metadata, ownership and recipient checks, and exact agreement with approved output. It does not recognize every paraphrase, spoiler implied by context, image content or external renderer behavior. Team preparation is per session. Team-level facts, possessions and disclosure history carry forward. Source-only GM handoff excludes team events; it supports explicitly marked UTF-8 assets and local re-verification, with no VTT importer or external identity verification.
+
+## Verify locally
+
+```sh
+python -m unittest discover -s tests -v
+python -m build
+```
+
+[TB-01–10 acceptance criteria](docs/planning/acceptance.md) describe the synthetic scenarios. Actual GM adoption, market claims, live service and autonomous discovery have not been measured by these tests.
+
+MIT license.

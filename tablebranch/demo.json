@@ -1,0 +1,139 @@
+{
+  "source": {
+    "title": "안개항의 마지막 우편선",
+    "manuscript": "자정에 우체국 지하 보관실이 잠긴다. 마지막 우편선의 발송 대장을 찾아야 한다.\n보관실은 등대 열쇠로 열 수 있다.\n등대지기는 살아 있다. 이 사실은 개인 편지가 전달된 사람만 알 수 있다.\n창구는 서문 바깥에 있다.",
+    "scenes": {
+      "square": "우체국 앞",
+      "counter": "서문 창구",
+      "vault": "지하 보관실"
+    },
+    "characters": {
+      "keeper": "등대지기",
+      "clerk": "당직자"
+    },
+    "items": {
+      "key": "등대 열쇠",
+      "pass": "임시 통행증"
+    },
+    "facts": {
+      "secret": "등대지기의 생존"
+    },
+    "handouts": {
+      "brief": {
+        "title": "오늘의 안내",
+        "body": "자정에 우체국 지하 보관실이 잠깁니다. 마지막 우편선의 발송 대장을 찾아 주세요.",
+        "visibility": "table"
+      },
+      "notice": {
+        "title": "창구 안내",
+        "body": "침수 경보가 울리기 전까지 이 창구에서 임시 통행증을 내드립니다.",
+        "visibility": "table",
+        "scene": "counter"
+      },
+      "hint": {
+        "title": "개인 안내",
+        "body": "우체국 앞에서 당직자와 먼저 이야기해도 좋습니다.",
+        "visibility": "personal"
+      },
+      "letter": {
+        "title": "서아에게 온 편지",
+        "body": "등대지기는 살아 있다.",
+        "visibility": "personal",
+        "fact": "secret"
+      },
+      "recap": {
+        "title": "지난 회차 요약",
+        "body": "일행은 우체국 창구까지 갔습니다. 미나가 통행증을 받았고, 지하 보관실은 아직 조사하지 않았습니다.",
+        "visibility": "table"
+      },
+      "wrong": {
+        "title": "창구 위치",
+        "body": "창구는 동문에 있습니다.",
+        "visibility": "table"
+      },
+      "correct": {
+        "title": "창구 위치 정정",
+        "body": "정정합니다. 창구는 서문 바깥에 있습니다.",
+        "visibility": "table"
+      }
+    },
+    "routes": {
+      "keydoor": {
+        "from": "square",
+        "to": "vault",
+        "title": "열쇠로 보관실 열기",
+        "items": [
+          "key"
+        ]
+      }
+    },
+    "start": "square",
+    "goal": "vault",
+    "secret_terms": [
+      "등대지기는 살아 있다",
+      "등대지기의 생존"
+    ],
+    "evidence": {
+      "vault": [
+        1,
+        2
+      ],
+      "keydoor": [
+        2
+      ],
+      "letter": [
+        3
+      ],
+      "counter": [
+        4
+      ]
+    }
+  },
+  "notes": {
+    "heron": "팀: 해오라기\n회차: 4\n참석: 미나, 도윤\n결석: 서아\n서아가 열쇠랑 편지를 받았었음. 우체국 지하로 갈 방법은 남겨줘.",
+    "cormorant": "팀: 가마우지\n회차: 2\n참석: 하린\n지운이 하린에게 열쇠를 넘김. 편지 전달 없음."
+  },
+  "plan": {
+    "routes": {
+      "walk": {
+        "from": "square",
+        "to": "counter",
+        "title": "서문 창구로 이동"
+      },
+      "issue": {
+        "from": "counter",
+        "to": "counter",
+        "title": "임시 통행증 요청",
+        "issue": "pass",
+        "expires": 1440,
+        "all": [
+          {
+            "before": 1380
+          }
+        ]
+      },
+      "passdoor": {
+        "from": "counter",
+        "to": "vault",
+        "title": "통행증으로 보관실 열기",
+        "items": [
+          "pass"
+        ]
+      }
+    },
+    "prepare": {
+      "brief": [
+        "mina",
+        "doyun"
+      ],
+      "notice": [
+        "mina",
+        "doyun"
+      ],
+      "hint": [
+        "mina"
+      ]
+    },
+    "note": "경보가 울리기 전 요청한 경우에만 발급한다."
+  }
+}

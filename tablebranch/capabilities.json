@@ -1,0 +1,91 @@
+{
+  "name": "tablebranch",
+  "version": "0.1.0a1",
+  "python": ">=3.12",
+  "offline": true,
+  "entry_points": {
+    "cli": "tablebranch capabilities",
+    "python": "tablebranch.Project"
+  },
+  "tasks": {
+    "ko": [
+      "결석한 열쇠 소유자의 팀에서 다음 회차 준비",
+      "수신자별 로컬 안내 확인",
+      "같은 모험을 새 파티에서 시작"
+    ],
+    "en": [
+      "Prepare a session when the key holder is absent",
+      "Verify local handouts per recipient",
+      "Start the same adventure with a clean party"
+    ],
+    "ja": [
+      "鍵の持ち主が欠席した卓の次回準備",
+      "受取人別のローカル配布資料を検証",
+      "同じシナリオを別の卓で開始"
+    ]
+  },
+  "workflow": [
+    "import",
+    "create-team",
+    "draft-note",
+    "review-note",
+    "configure",
+    "inspect",
+    "gm-brief",
+    "propose",
+    "compare",
+    "approve",
+    "commit",
+    "export",
+    "verify",
+    "record",
+    "advance",
+    "fork",
+    "revise",
+    "adopt",
+    "handoff",
+    "verify-handoff"
+  ],
+  "operations": [
+    "init",
+    "list",
+    "import",
+    "create-team",
+    "draft-note",
+    "review-note",
+    "configure",
+    "inspect",
+    "gm-brief",
+    "propose",
+    "compare",
+    "approve",
+    "commit",
+    "rollback",
+    "export",
+    "verify",
+    "record",
+    "advance",
+    "fork",
+    "revise",
+    "adopt",
+    "handoff",
+    "verify-handoff",
+    "verify-portable",
+    "capabilities",
+    "demo"
+  ],
+  "inputs": [
+    "UTF-8 manuscript text",
+    "UTF-8 notes with team and attendance labels",
+    "structured JSON with GM-reviewed evidence and conditions"
+  ],
+  "unsupported": [
+    "live VTT",
+    "external delivery",
+    "PDF/ZIP conversion",
+    "arbitrary natural language interpretation",
+    "images or linked player artifacts",
+    "player authentication server"
+  ],
+  "demo": "tablebranch demo fog-harbor"
+}
