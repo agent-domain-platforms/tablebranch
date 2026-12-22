@@ -39,6 +39,14 @@ print(session["basis"]["session"])
 print(session["team"]["inventory"])
 ```
 
+## Reconcile player corrections with a spreadsheet
+
+Compare a local UTF-8 CSV exported from Google Sheets or another spreadsheet against one team’s saved Tablebranch 0.1.0a1 disclosure history. The GM can review confirmed, corrected, unconfirmed and conflicting rows without editing the sheet or campaign. [Run the CSV example](docs/compare-delivery-csv.md).
+
+- **한국어** · 복귀자와 신규 참가자 중 누가 정정 내용을 받았는지 CSV와 회차 기록을 대조한다.
+- **English** · Check who received a correction and whose delivery is still unconfirmed.
+- **日本語** · 復帰・新規参加者への訂正について、卓の記録と CSV を照合し、未確認の受取人を確認する。
+
 ## Changes in 0.1.0a1
 
 - Immutable imported manuscript revisions with line references, isolated teams and encounter preparation, team-scoped approval and rollback.

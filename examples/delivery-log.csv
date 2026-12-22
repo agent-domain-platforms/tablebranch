@@ -1,0 +1,8 @@
+team,session,event_id,recipient,status
+heron,5,event-26,seoa,unconfirmed
+heron,5,event-27,seoa,delivered
+heron,5,event-27,eunho,delivered
+heron,5,event-28,seoa,delivered
+heron,5,event-28,eunho,delivered
+heron,5,event-29,seoa,corrected
+heron,5,event-29,eunho,corrected
