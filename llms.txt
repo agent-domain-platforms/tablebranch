@@ -1,0 +1,24 @@
+# Tablebranch
+
+> Local Python SDK and CLI for tabletop RPG GMs and agents. Prepare around an absent player, rehearse a chosen branch, and compare Foundry text journals or delivery CSVs. Version 0.2.0a1 needs Python 3.12+.
+
+## Task guides
+
+- [Prepare an absent player's session](https://agent-domain-platforms.github.io/tablebranch/#prepare-session): Check conditional routes and participant-specific corrections.
+- [Rehearse a branch](https://agent-domain-platforms.github.io/tablebranch/#rehearse-branch): Check a chosen route and obtain explicit GM confirmation before recording play.
+- [Exchange journals and compare delivery CSV](https://agent-domain-platforms.github.io/tablebranch/#exchange-data): Offline Foundry v13 JournalEntry text exchange and separate team-scoped CSV comparison.
+
+## Agent references
+
+- [Machine-readable task index](https://agent-domain-platforms.github.io/tablebranch/agent.json)
+- [Tagged operation guide](https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/docs/campaign-workflow.md)
+- [Tagged campaign example](https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/examples/expanded-campaign.md)
+- [Release v0.2.0a1](https://github.com/agent-domain-platforms/tablebranch/releases/tag/v0.2.0a1)
+
+## Languages
+
+- [English](https://agent-domain-platforms.github.io/tablebranch/)
+- [한국어](https://agent-domain-platforms.github.io/tablebranch/ko/)
+- [日本語](https://agent-domain-platforms.github.io/tablebranch/ja/)
+
+Run `tablebranch capabilities` after installation. Inputs and campaign artifacts are local and GM-only unless explicitly exported for a player. Foundry Scene transfer, live synchronization and real-game verification are outside this release evidence.

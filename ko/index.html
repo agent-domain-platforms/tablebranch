@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tablebranch | TRPG 회차 준비와 캠페인 기록</title>
+  <meta name="description" content="TRPG 결석자 대응, 분기 시뮬레이션, 개인별 정정 기록, Foundry 저널과 전달 CSV 대조를 위한 로컬 Python SDK와 CLI.">
+  <link rel="canonical" href="https://agent-domain-platforms.github.io/tablebranch/ko/">
+  <link rel="alternate" hreflang="en" href="https://agent-domain-platforms.github.io/tablebranch/">
+  <link rel="alternate" hreflang="ko" href="https://agent-domain-platforms.github.io/tablebranch/ko/">
+  <link rel="alternate" hreflang="ja" href="https://agent-domain-platforms.github.io/tablebranch/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://agent-domain-platforms.github.io/tablebranch/">
+  <link rel="alternate" type="application/json" title="Agent operations" href="../agent.json">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="top">
+    <div class="wrap mast">
+      <a class="logo" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Tablebranch</a>
+      <nav class="main-links" aria-label="시작 · 작업 흐름 · 지원 범위"><a href="#start">시작</a><a href="#workflows">작업 흐름</a><a href="#limits">지원 범위</a></nav>
+      <nav class="languages" aria-label="언어"><a href=".././" lang="en" hreflang="en">English</a><a href="../ko/" lang="ko" hreflang="ko" aria-current="page">한국어</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="hero">
+      <div>
+        <h1>다음 회차를 준비하고 파티별 기록을 지키세요.</h1>
+        <p>Tablebranch는 TRPG GM과 Agent를 위한 로컬 도구입니다. 결석으로 달라진 조건을 확인하고, 선택 경로를 미리 점검한 뒤 실제 진행을 기록합니다. 자료와 정정을 누가 받았는지도 볼 수 있습니다.</p>
+        <div class="actions"><a class="button" href="#start">예제 실행</a><a href="https://github.com/agent-domain-platforms/tablebranch/releases/tag/v0.2.0a1">릴리스 v0.2.0a1</a></div>
+      </div>
+      <aside class="ledger" aria-labelledby="sample-title">
+        <h2 id="sample-title">예제에서 확인한 결과</h2>
+        <p>같은 미스터리를 진행하는 두 파티 중 한 파티에서 열쇠 소지자가 결석했습니다.</p>
+        <dl><div><dt>준비 전</dt><dd>진입 불가</dd></div><div><dt>준비 후</dt><dd>조건부 가능</dd></div><div><dt>다른 파티</dt><dd>유지</dd></div></dl>
+      </aside>
+    </div>
+    <section class="section" id="start">
+      <h2>두 파티가 등장하는 미스터리로 시작</h2>
+      <p class="support">Python 3.12 이상 · 런타임 추가 의존성 없음</p>
+      <p>버전을 고정한 wheel을 설치하세요. 각각 새 디렉터리에 실행합니다. 첫 예제는 원래 미스터리, 두 번째 예제는 캠페인 대시보드, Foundry 저널 텍스트와 전달 CSV까지 만듭니다.</p>
+      <pre tabindex="0"><code>python -m pip install &quot;https://github.com/agent-domain-platforms/tablebranch/releases/download/v0.2.0a1/tablebranch-0.2.0a1-py3-none-any.whl&quot;
+tablebranch demo fog-harbor
+tablebranch campaign-demo harbor-campaign</code></pre>
+    </section>
+    <section class="section" id="workflows">
+      <h2>작업 흐름 선택</h2>
+      <div class="route-links"><a href="#prepare-session">결석자가 있는 회차 준비</a><a href="#rehearse-branch">진행을 확정하기 전에 분기 점검</a><a href="#exchange-data">저널 텍스트 교환과 전달 CSV 대조</a></div>
+      <article class="workflow" id="prepare-session">
+        <div><h3>결석자가 있는 회차 준비</h3><p>결석자가 가진 열쇠 조건을 확인하고 다른 팀의 기록을 지키면서 정정을 받은 사람을 검토합니다.</p><p><strong>입력.</strong> 해오라기 팀, 예제 명단과 전달 기록. GM 진행표 입력을 brief.json으로 저장하세요.</p><p><a href="../inputs/brief.json" download>GM 진행표 입력</a></p><p>막혔던 경로가 조건부로 열립니다. 5회차에서 새 참가자에게 전달한 정정 한 건을 확인합니다. 미리보기와 공개 권한만으로 전달을 인정하지 않습니다.</p><p><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/docs/planning/session-walkthrough.md">두 파티 진행 예제</a></p></div>
+        <div class="commands"><pre tabindex="0"><code>tablebranch --db fog-harbor/campaign.sqlite gm-brief brief.json</code></pre><p class="support">첫 예제의 주요 JSON 결과</p><pre tabindex="0"><code>{
+  &quot;before&quot;: &quot;blocked&quot;,
+  &quot;after&quot;: &quot;conditional&quot;,
+  &quot;other_team_preserved&quot;: true,
+  &quot;common_verified&quot;: true
+}</code></pre></div>
+      </article>
+      <article class="workflow" id="rehearse-branch">
+        <div><h3>진행을 확정하기 전에 분기 점검</h3><p>팀 상태의 사본에서 순서대로 경로를 검사합니다. 앞선 선택의 효과를 다음 경로 조건에 반영합니다.</p><p><strong>입력.</strong> 원래 미스터리의 가마우지 팀. 실제 진행 기록을 확정하기 전에 경로 입력을 simulate.json으로 저장하세요.</p><p><a href="../inputs/simulate.json" download>경로 시뮬레이션 입력</a></p><p>선택한 열쇠 경로는 보관실(vault)에 도달합니다. 통합 예제에서 목격 조건을 빼면 분기가 실패합니다. 선택한 경로만 기록하려면 GM이 확인한 뒤 검증값과 현재 리비전을 apply-simulation에 전달하세요.</p><p>솔로 플레이에서 GM 역할도 혼자 맡는다면 <code>simulate</code>로 후보 경로를 연습하세요. 미리보기의 성공은 가능한 경로를 보여 줍니다. 실제로 선택한 경로만 미리보기 검증값과 현재 팀 리비전을 사용해 <code>apply-simulation</code>으로 확정하세요.</p><p><code>ruling</code>으로 판정을 기록하고, 정정할 때는 같은 판정 ID로 <code>action: "correction"</code>을 추가합니다. <code>advance</code>로 다음 회차를 연 뒤 <code>gm-brief</code>에서 최신 판정을, <code>session-feed</code>에서 원래 결과와 후속 정정을 각각 확인하세요.</p><p><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/docs/campaign-workflow.md">시뮬레이션·판정 가이드</a></p></div>
+        <div class="commands"><pre tabindex="0"><code>tablebranch --db fog-harbor/campaign.sqlite simulate simulate.json</code></pre><p class="support">주요 JSON 결과 필드</p><pre tabindex="0"><code>{
+  &quot;scene&quot;: &quot;vault&quot;,
+  &quot;committable&quot;: true,
+  &quot;issue&quot;: null
+}</code></pre></div>
+      </article>
+      <article class="workflow" id="exchange-data">
+        <div><h3>저널 텍스트 교환과 전달 CSV 대조</h3><p>선택한 판정과 사건을 Foundry 저널 JSON으로 내보냅니다. 스프레드시트의 전달 내역은 팀·회차 원장과 별도로 비교합니다.</p><p><strong>입력.</strong> 통합 예제가 만드는 journal.json과 deliveries.csv. CSV 명령은 examples/가 있는 소스 체크아웃에서 실행하세요.</p><p>Foundry의 HTML 텍스트 페이지 3개를 생성합니다. CSV 7행은 원장과 일치하며 과거 미확인 행 1개도 그대로 확인됩니다. 회차 범위가 다르면 검토가 필요합니다.</p><p>같은 명령에서 <code>--session 5</code>를 <code>--session 4</code>로 바꾸면 종료 코드 1을 반환하고 해당 행을 <code>wrong_team_or_session</code>으로 표시해 검토 대상으로 남깁니다.</p><p><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/examples/expanded-campaign.md">Foundry·스프레드시트 예제</a></p></div>
+        <div class="commands"><pre tabindex="0"><code>python examples/compare_delivery_csv.py --db harbor-campaign/campaign.sqlite --team heron --session 5 --csv harbor-campaign/deliveries.csv</code></pre><p class="support">주요 JSON 결과 필드</p><pre tabindex="0"><code>{
+  &quot;gm_only&quot;: true,
+  &quot;needs_review&quot;: false
+}</code></pre></div>
+      </article>
+    </section>
+    <section class="section" id="limits"><h2>지원 범위</h2><ul class="limits"><li>로컬 파일과 명시한 조건을 처리합니다. 선택한 경로와 효과를 점검하며 가능한 모든 플레이 선택을 예측하지는 않습니다.</li><li>Foundry v13 월드 JournalEntry의 텍스트 JSON을 오프라인으로 검증했습니다. Foundry Scene 이동, 실시간 동기화, 실제 호스트 동작 및 플레이어 권한은 검증 범위 밖입니다.</li><li>DB·대시보드·GM 보고서에는 비공개 정보가 있습니다. 해당 수신자용으로 검증한 핸드아웃만 공유하세요. CSV 대조는 발송하거나 전달을 확정하지 않습니다.</li><li>예제는 합성 자료입니다. 실제 게임 운영이나 외부 사용은 이 예제로 검증하지 않았습니다.</li></ul></section>
+    <section class="section sources" id="agent">
+      <div><h2>Agent용 정보</h2><p>정적 작업 명세에서 입력과 예제를 확인한 뒤, 설치된 CLI의 capabilities에서 실제 지원 필드와 명령을 확인하세요.</p><p><a href="../agent.json">Agent JSON</a> · <a href="../llms.txt">llms.txt</a></p><pre tabindex="0"><code>tablebranch capabilities</code></pre></div>
+      <div><h2>릴리스와 소스 문서</h2><ul><li><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/README.md">태그의 README</a></li><li><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/docs/campaign-workflow.md">캠페인 작업 가이드</a></li><li><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/docs/planning/session-walkthrough.md">두 파티 진행 예제</a></li><li><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/docs/compare-delivery-csv.md">CSV 대조 가이드</a></li><li><a href="https://github.com/agent-domain-platforms/tablebranch/releases/tag/v0.2.0a1">릴리스 파일</a></li></ul></div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="https://github.com/agent-domain-platforms/tablebranch">Tablebranch on GitHub</a> <span>v0.2.0a1 · MIT</span></footer>
+</body>
+</html>
