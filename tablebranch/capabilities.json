@@ -1,6 +1,6 @@
 {
   "name": "tablebranch",
-  "version": "0.1.0a1",
+  "version": "0.2.0a1",
   "python": ">=3.12",
   "offline": true,
   "entry_points": {
@@ -11,17 +11,20 @@
     "ko": [
       "결석한 열쇠 소유자의 팀에서 다음 회차 준비",
       "수신자별 로컬 안내 확인",
-      "같은 모험을 새 파티에서 시작"
+      "같은 모험을 새 파티에서 시작",
+      "선택의 결과를 점검하고 판정을 Foundry 저널과 CSV로 대조"
     ],
     "en": [
       "Prepare a session when the key holder is absent",
       "Verify local handouts per recipient",
-      "Start the same adventure with a clean party"
+      "Start the same adventure with a clean party",
+      "Rehearse branches, track rulings and exchange Foundry journal text"
     ],
     "ja": [
       "鍵の持ち主が欠席した卓の次回準備",
       "受取人別のローカル配布資料を検証",
-      "同じシナリオを別の卓で開始"
+      "同じシナリオを別の卓で開始",
+      "分岐を試し、裁定を記録して Foundry のジャーナルと照合"
     ]
   },
   "workflow": [
@@ -71,13 +74,26 @@
     "handoff",
     "verify-handoff",
     "verify-portable",
+    "world-update",
+    "world-view",
+    "simulate",
+    "apply-simulation",
+    "session-feed",
+    "ruling",
+    "journal-import",
+    "journal-export",
+    "visualize",
+    "campaign-demo",
     "capabilities",
     "demo"
   ],
   "inputs": [
     "UTF-8 manuscript text",
     "UTF-8 notes with team and attendance labels",
-    "structured JSON with GM-reviewed evidence and conditions"
+    "structured JSON with GM-reviewed evidence and conditions",
+    "ordered route choices and declared boolean effects",
+    "Foundry v13 world JournalEntry JSON with selected HTML-format text pages",
+    "UTF-8 CSV with team, session, event_id, recipient and status"
   ],
   "unsupported": [
     "live VTT",
@@ -87,5 +103,47 @@
     "images or linked player artifacts",
     "player authentication server"
   ],
-  "demo": "tablebranch demo fog-harbor"
+  "demo": "tablebranch demo fog-harbor",
+  "campaign": {
+    "documentation": "https://github.com/agent-domain-platforms/tablebranch/blob/main/docs/campaign-workflow.md",
+    "example": "https://github.com/agent-domain-platforms/tablebranch/blob/main/examples/expanded-campaign.md",
+    "demo": {
+      "command": ["tablebranch", "campaign-demo", "harbor-campaign"],
+      "requires_new_directory": true,
+      "outputs": [
+        {"path": "campaign.sqlite", "type": "application/vnd.sqlite3", "purpose": "local campaign and history"},
+        {"path": "journal.json", "type": "application/json", "purpose": "selected Foundry JournalEntry text and rulings"},
+        {"path": "deliveries.csv", "type": "text/csv", "purpose": "synthetic Team Heron session 5 delivery reconciliation"},
+        {"path": "campaign.html", "type": "text/html", "purpose": "relationship graph, session timeline and branch graph"}
+      ]
+    },
+    "access": "gm_only",
+    "offline": true,
+    "workflow": [
+      ["world-update", "world-view", "visualize"],
+      ["inspect", "simulate", "apply-simulation", "session-feed"],
+      ["ruling", "session-feed", "advance", "gm-brief"],
+      ["journal-import", "journal-export"]
+    ],
+    "mutation_fields": ["request", "team", "expected", "confirmation"],
+    "mutation_confirmation": "gm",
+    "operations": {
+      "world-update": {"required": ["changes", "evidence"], "mutates": true},
+      "world-view": {"required": ["team"], "mutates": false},
+      "simulate": {"required": ["team", "steps"], "mutates": false, "returns": ["verification", "steps", "issue", "committable"]},
+      "apply-simulation": {"required": ["steps", "verification", "id", "evidence"], "mutates": true},
+      "session-feed": {"required": ["team"], "optional": ["after", "limit"], "mutates": false, "returns": ["cursor", "entries", "more"]},
+      "ruling": {"required": ["id", "action", "text"], "required_for_result_or_correction": ["evidence"], "mutates": true},
+      "journal-import": {"required": ["id", "document", "pages"], "mutates": true},
+      "journal-export": {"required": ["team", "confirmation"], "choose_one": [["id", "pages"], ["title", "records"]], "can_write_cli_file": true, "mutates": false},
+      "visualize": {"required": ["team", "confirmation"], "can_write_cli_file": true, "mutates": false}
+    },
+    "limits": [
+      "World and activity are scoped to one team and are GM-only.",
+      "Simulation checks explicitly selected deterministic conditions and effects.",
+      "Foundry v13 JSON exchange is offline and restricted to selected text pages; live-host interoperability is unverified.",
+      "Spreadsheet exchange uses local CSV; there is no remote synchronization.",
+      "HTML is a local GM report and cannot be used as a player permission boundary."
+    ]
+  }
 }

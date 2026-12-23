@@ -1,6 +1,20 @@
 # Tablebranch
 
-Prepare the next TRPG session from a GM’s existing notes, check a change for one team, and reread the exact local handouts before sharing. Keep actual events and disclosures for the next session. Tablebranch 0.1.0a1 runs offline on Python 3.12+ with no runtime dependencies.
+Prepare the next TRPG session from a GM’s existing notes, check a change for one team, and reread the exact local handouts before sharing. Keep actual events and disclosures for the next session. Tablebranch 0.2.0a1 runs offline on Python 3.12+ with no runtime dependencies.
+
+## Rehearse a route and run the campaign
+
+```sh
+tablebranch campaign-demo harbor-campaign
+```
+
+The installed example checks a conditional branch, records the GM-confirmed choice and ruling, and creates a local relationship graph, event timeline, branch diagram, Foundry JournalEntry JSON and delivery CSV. [Run the Foundry and spreadsheet workflow](examples/expanded-campaign.md).
+
+- **한국어** · NPC와 세력 관계를 보고 선택의 결과를 미리 점검한 뒤, 실제 판정과 회차 기록을 Foundry 저널 및 CSV와 대조한다.
+- **English** · Rehearse a branch, track NPC relationships and rulings, then compare the saved session with Foundry journal text and a spreadsheet.
+- **日本語** · NPC と勢力の関係を確認し、分岐を試してから、実際の裁定と記録を Foundry のジャーナルと CSV で確認する。
+
+[Campaign operation reference](docs/campaign-workflow.md)
 
 ## Try the original Korean mystery
 
@@ -41,7 +55,7 @@ print(session["team"]["inventory"])
 
 ## Reconcile player corrections with a spreadsheet
 
-Compare a local UTF-8 CSV exported from Google Sheets or another spreadsheet against one team’s saved Tablebranch 0.1.0a1 disclosure history. The GM can review confirmed, corrected, unconfirmed and conflicting rows without editing the sheet or campaign. [Run the CSV example](docs/compare-delivery-csv.md).
+Compare a local UTF-8 CSV exported from Google Sheets or another spreadsheet against one team’s saved Tablebranch disclosure history. The GM can review confirmed, corrected, unconfirmed and conflicting rows without editing the sheet or campaign. [Run the CSV example](docs/compare-delivery-csv.md).
 
 - **한국어** · 복귀자와 신규 참가자 중 누가 정정 내용을 받았는지 CSV와 회차 기록을 대조한다.
 - **English** · Check who received a correction and whose delivery is still unconfirmed.

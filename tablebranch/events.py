@@ -2,7 +2,7 @@
 
 from . import packets, routes
 from .model import allowed, identifier, ids, minute, need, overlay, plan_policy, shape, string
-from .project import EMPTY_PLAN, basis, current, find, invalidate_release, source_for, touches
+from .project import EMPTY_PLAN, basis, current, find, fingerprint, invalidate_release, source_for, touches
 
 
 def previous(table, key):
@@ -80,7 +80,8 @@ def apply_event(source, table, event):
         table["scene_history"][edge["to"]] = overlay(source, table["plan"])["scenes"][edge["to"]]
         if edge["to"] not in table["visited"]:
             table["visited"].append(edge["to"])
-        return {}
+        return {"traversal": {"route": event["route"], "from": edge["from"], "to": edge["to"],
+                              "fingerprint": fingerprint(edge)}}
     if kind == "knowledge":
         shape(event, ("type", "character", "fact"))
         need(identifier(event["character"]) in table["characters"].values(), "Unknown character")

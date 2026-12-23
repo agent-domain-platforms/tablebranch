@@ -16,6 +16,7 @@ EMPTY_PLAN = {"routes": {}, "prepare": {}, "note": ""}
 MUTATIONS = {
     "import", "create-team", "fork", "draft-note", "review-note", "configure",
     "propose", "approve", "commit", "rollback", "record", "advance", "revise", "adopt",
+    "world-update", "ruling", "apply-simulation", "journal-import",
 }
 
 
@@ -114,6 +115,10 @@ class Project:
                 return deepcopy(old["result"])
             inputs = {key: value for key, value in data.items() if key != "request"}
             result = OPERATIONS[operation](state, inputs)
+            if operation == "record" and not result["duplicate"]:
+                stamp(state["tables"][inputs["team"]], "record", result["event"])
+            elif operation == "advance":
+                stamp(state["tables"][inputs["team"]], "advance", {"scene": result["scene"]})
             state["requests"][request] = {"digest": digest, "result": result}
             return deepcopy(result)
 
@@ -400,6 +405,10 @@ def packet_snapshot(state, team, audience, stage):
 
 from .events import advance, record
 from .reporting import brief, compare
+from .campaign import ruling, session_feed, stamp, world_update, world_view
+from .journal import journal_export, journal_import
+from .simulation import apply_simulation, simulate
+from .visuals import visualize
 
 OPERATIONS = {
     "import": import_source, "create-team": create_team, "fork": fork, "draft-note": draft_note,
@@ -407,5 +416,9 @@ OPERATIONS = {
     "propose": propose, "approve": approve, "commit": commit, "rollback": rollback,
     "record": record, "advance": advance, "revise": revise, "adopt": adopt,
     "compare": compare, "gm-brief": brief,
+    "world-update": world_update, "world-view": world_view,
+    "simulate": simulate, "apply-simulation": apply_simulation,
+    "session-feed": session_feed, "ruling": ruling,
+    "journal-import": journal_import, "journal-export": journal_export, "visualize": visualize,
     "export": None, "verify": None, "handoff": None, "verify-handoff": None,
 }

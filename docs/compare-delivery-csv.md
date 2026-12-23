@@ -1,10 +1,10 @@
 # Compare a delivery log exported as CSV
 
-Use this example when a returning or new participant needs a correction and the GM tracks deliveries in a spreadsheet. Compare the sheet to a specific team and session saved in Tablebranch 0.1.0a1 before deciding what needs human follow-up.
+Use this example when a returning or new participant needs a correction and the GM tracks deliveries in a spreadsheet. Compare the sheet to a specific team and session saved in Tablebranch before deciding what needs human follow-up.
 
 ## Run the fictional example
 
-Open a source checkout with the example files and use a Python 3.12+ environment where Tablebranch 0.1.0a1 is installed. A local release wheel can be installed with `python -m pip install --no-index --no-deps PATH_TO_WHEEL`. Run these commands from the checkout root. The demo needs a new directory.
+Open a source checkout with the example files and use Python 3.12+ with Tablebranch 0.2.0a1 installed. The example also supports 0.1.0a1. A local release wheel can be installed with `python -m pip install --no-index --no-deps PATH_TO_WHEEL`. Run these commands from the checkout root. The demo needs a new directory.
 
 ```sh
 tablebranch demo fog-harbor

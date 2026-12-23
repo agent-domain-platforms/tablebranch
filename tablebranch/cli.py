@@ -8,6 +8,7 @@ import sqlite3
 import sys
 
 from .demo import run_demo
+from .campaign_demo import campaign_demo
 from .model import ProjectError, need
 from .packets import verify_portable_handoff
 from .project import OPERATIONS, Project
@@ -26,10 +27,14 @@ def emit(value):
 def main(argv=None):
     parser = Parser(prog="tablebranch", description="Local TRPG session continuity with JSON output")
     parser.add_argument("--db", default="campaign.sqlite", help="Trusted local GM database path")
-    parser.add_argument("operation", choices=sorted(OPERATIONS.keys() | {"init", "capabilities", "demo", "verify-portable"}))
+    parser.add_argument("operation", choices=sorted(OPERATIONS.keys() | {
+        "init", "capabilities", "demo", "campaign-demo", "verify-portable"}))
     parser.add_argument("input", nargs="?", help="JSON file, '-' for stdin, or directory for demo/verify-portable")
+    parser.add_argument("--output", help="New local file for visualize or journal-export")
     try:
         args = parser.parse_args(argv)
+        need(args.output is None or args.operation in ("visualize", "journal-export"),
+             "--output is only available for visualize and journal-export")
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stderr.reconfigure(encoding="utf-8")
         if args.operation == "capabilities":
@@ -39,9 +44,9 @@ def main(argv=None):
             need(args.input is None, "init takes only --db")
             Project.create(args.db)
             result = {"initialized": True, "next": ["import"]}
-        elif args.operation == "demo":
+        elif args.operation in ("demo", "campaign-demo"):
             need(args.input is not None, "Give a new directory for the demonstration")
-            result = run_demo(args.input)
+            result = run_demo(args.input) if args.operation == "demo" else campaign_demo(args.input)
         elif args.operation == "verify-portable":
             need(args.input is not None, "Give a local GM handoff directory")
             result = verify_portable_handoff(args.input)
@@ -52,6 +57,11 @@ def main(argv=None):
                 data = parse(text)
             need(isinstance(data, dict), "Operation input must be a JSON object")
             result = Project(args.db).run(args.operation, **data)
+        if args.output is not None:
+            with Path(args.output).open("x", encoding="utf-8", newline="\n") as target:
+                target.write(result["html"] if args.operation == "visualize" else
+                             json.dumps(result["document"], ensure_ascii=False, indent=2) + "\n")
+            result = {key: value for key, value in result.items() if key not in ("html", "document")} | {"written": True}
         emit({"ok": True, **result})
         return 0
     except (ValueError, OSError, sqlite3.Error, KeyError, TypeError) as error:

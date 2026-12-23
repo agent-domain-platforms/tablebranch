@@ -102,10 +102,11 @@ def brief(state, data):
                   if value["basis"]["team"] == table["id"] and value["basis"]["session"] == table["session"]]
     draft_questions = [{"draft": key, "question": draft["question"]}
                        for key, draft in state["drafts"].items() if draft["basis"] == basis(table) and draft["question"]]
+    rulings = {key: item["history"][-1] for key, item in table.get("rulings", {}).items()}
     return {"gm_only": True, "basis": basis(table), "scene": table["scene"], "scene_label": source["scenes"].get(
                 table["scene"], table["scene_history"].get(table["scene"])),
             "routes": report, "preparation_approved": active, "gm_note": table["plan"]["note"],
-            "candidates": candidates, "recipients": recipients, "note_questions": draft_questions,
+            "candidates": candidates, "recipients": recipients, "note_questions": draft_questions, "rulings": rulings,
             "recent_events": [{"id": e["id"], "session": e["session"], "type": e["type"],
                                "evidence": e["evidence"], "citation": e.get("citation")} for e in relevant[-10:]],
             "source_evidence": {key: base_source.get("evidence", {}).get(key, [])

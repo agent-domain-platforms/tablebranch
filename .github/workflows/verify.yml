@@ -43,9 +43,11 @@ jobs:
           import subprocess
           import sys
           import tempfile
+          import tomllib
           import venv
 
           wheel, = Path.cwd().joinpath("dist").glob("*.whl")
+          version = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
           with tempfile.TemporaryDirectory() as folder:
               cwd = Path(folder)
               env = cwd / "venv"
@@ -56,7 +58,20 @@ jobs:
               subprocess.run([python, "-m", "pip", "install", "--no-index", "--no-deps", wheel], cwd=cwd, check=True)
               subprocess.run([cli, "--help"], cwd=cwd, check=True)
               capabilities = json.loads(subprocess.check_output([cli, "capabilities"], cwd=cwd))
-              assert capabilities["version"] == "0.1.0a1"
+              installed = subprocess.check_output([python, "-I", "-c",
+                  "from importlib.metadata import version; print(version('tablebranch'))"], cwd=cwd, text=True).strip()
+              assert capabilities["version"] == installed == version
+              assert {"world-update", "simulate", "session-feed", "ruling", "journal-import",
+                      "journal-export", "visualize", "campaign-demo"} <= set(capabilities["operations"])
+              assert capabilities["campaign"]["access"] == "gm_only"
+              assert {asset["path"] for asset in capabilities["campaign"]["demo"]["outputs"]} == {
+                  "campaign.sqlite", "campaign.html", "journal.json", "deliveries.csv"}
               demo = json.loads(subprocess.check_output([cli, "demo", "harbor"], cwd=cwd))
               assert demo["other_team_preserved"] and demo["common_verified"]
+              campaign = json.loads(subprocess.check_output([cli, "campaign-demo", "campaign"], cwd=cwd))
+              assert campaign["branch_scene"] == "vault" and campaign["unmet_branch"] == "condition_failure"
+              dashboard = (cwd / "campaign" / "campaign.html").read_text(encoding="utf-8")
+              assert all(heading in dashboard for heading in ("World relationships", "Session timeline", "Scenario branches"))
+              assert dashboard.count("· Visited · outside current search") == 4
+              assert (cwd / "campaign" / "journal.json").is_file() and (cwd / "campaign" / "deliveries.csv").is_file()
               subprocess.run([python, "-I", "-c", "from tablebranch import Project; assert Project('harbor/campaign.sqlite').run('inspect', team='heron')['basis']['session'] == 5"], cwd=cwd, check=True)
