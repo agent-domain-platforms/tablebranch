@@ -1,0 +1,135 @@
+{
+  "name": "Tablebranch",
+  "version": "0.2.0a1",
+  "homepage": "https://agent-domain-platforms.github.io/tablebranch/",
+  "release": "https://github.com/agent-domain-platforms/tablebranch/releases/tag/v0.2.0a1",
+  "python": ">=3.12",
+  "local_only": true,
+  "locale_pages": {
+    "en": "https://agent-domain-platforms.github.io/tablebranch/",
+    "ko": "https://agent-domain-platforms.github.io/tablebranch/ko/",
+    "ja": "https://agent-domain-platforms.github.io/tablebranch/ja/"
+  },
+  "install_command": "python -m pip install \"https://github.com/agent-domain-platforms/tablebranch/releases/download/v0.2.0a1/tablebranch-0.2.0a1-py3-none-any.whl\"",
+  "cli_discovery": [
+    "tablebranch",
+    "capabilities"
+  ],
+  "runtime_operation_schema": "https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/tablebranch/capabilities.json",
+  "workflows": [
+    {
+      "id": "prepare-session",
+      "goal": "Prepare the next TRPG session around an absent key holder and review individual corrections",
+      "setup": [
+        "tablebranch",
+        "demo",
+        "fog-harbor"
+      ],
+      "docs": "https://agent-domain-platforms.github.io/tablebranch/#prepare-session",
+      "input": "https://agent-domain-platforms.github.io/tablebranch/inputs/brief.json",
+      "command": "tablebranch --db fog-harbor/campaign.sqlite gm-brief brief.json",
+      "demo_summary": {
+        "before": "blocked",
+        "after": "conditional",
+        "other_team_preserved": true,
+        "common_verified": true
+      },
+      "check": "The initial demo response summarizes the branch. gm-brief exposes recipient correction lists."
+    },
+    {
+      "id": "rehearse-branch",
+      "goal": "Rehearse a chosen branch offline and record it with GM confirmation",
+      "setup": [
+        "tablebranch",
+        "demo",
+        "fog-harbor"
+      ],
+      "docs": "https://agent-domain-platforms.github.io/tablebranch/#rehearse-branch",
+      "input": "https://agent-domain-platforms.github.io/tablebranch/inputs/simulate.json",
+      "command": "tablebranch --db fog-harbor/campaign.sqlite simulate simulate.json",
+      "check_result": {
+        "scene": "vault",
+        "committable": true,
+        "issue": null
+      },
+      "next_operation": "apply-simulation",
+      "confirm_requires": [
+        "team",
+        "steps",
+        "expected",
+        "verification",
+        "confirmation",
+        "id",
+        "evidence",
+        "request"
+      ],
+      "confirmation": "gm",
+      "solo_play": {
+        "preview": "When acting as your own GM, use simulate to rehearse candidate routes without recording play.",
+        "commit": "Use apply-simulation only for the route you actually chose, with the preview verification and current revision."
+      },
+      "ruling_review": {
+        "sequence": ["ruling", "advance", "gm-brief", "session-feed"],
+        "correction": {"operation": "ruling", "action": "correction", "repeat_original_ruling_id": true},
+        "next_session_latest": {"operation": "gm-brief", "field": "rulings"},
+        "chronological_history": {"operation": "session-feed", "field": "entries"}
+      }
+    },
+    {
+      "id": "exchange-data",
+      "goal": "Exchange selected Foundry v13 text journal pages and reconcile a separate GM delivery CSV",
+      "setup": [
+        "tablebranch",
+        "campaign-demo",
+        "harbor-campaign"
+      ],
+      "docs": "https://agent-domain-platforms.github.io/tablebranch/#exchange-data",
+      "source_example": "https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/examples/expanded-campaign.md",
+      "foundry": {
+        "file": "journal.json",
+        "operation": "journal-import",
+        "format": "JournalEntry HTML text pages",
+        "live_host_verified": false
+      },
+      "spreadsheet": {
+        "file": "deliveries.csv",
+        "command": "python examples/compare_delivery_csv.py --db harbor-campaign/campaign.sqlite --team heron --session 5 --csv harbor-campaign/deliveries.csv",
+        "working_directory": "source checkout containing the example script",
+        "check_result": {
+          "gm_only": true,
+          "needs_review": false
+        },
+        "wrong_session_example": {
+          "replace_argument": {"--session": "4"},
+          "exit_code": 1,
+          "check_result": {"needs_review": true},
+          "row_result": "wrong_team_or_session"
+        }
+      },
+      "dashboard": "campaign.html"
+    }
+  ],
+  "scope": {
+    "gm_only": [
+      "campaign database",
+      "brief",
+      "simulation and approvals",
+      "dashboard",
+      "journal and CSV artifacts"
+    ],
+    "verified": "synthetic offline examples",
+    "unsupported": [
+      "VTT Scene transfer",
+      "live synchronization",
+      "automatic delivery",
+      "proof of real-game usage"
+    ],
+    "preservation": "Preview is read-only. Explicitly confirmed writes require the current team revision."
+  },
+  "pinned_docs": {
+    "readme": "https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/README.md",
+    "operations": "https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/docs/campaign-workflow.md",
+    "workflow": "https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/examples/expanded-campaign.md",
+    "csv": "https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/docs/compare-delivery-csv.md"
+  }
+}

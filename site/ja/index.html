@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tablebranch | TRPGの次回準備とキャンペーン記録</title>
+  <meta name="description" content="欠席者がいる卓の準備、分岐の事前確認、Foundryジャーナルと配布CSVの照合をローカルで行うTRPGツール。">
+  <link rel="canonical" href="https://agent-domain-platforms.github.io/tablebranch/ja/">
+  <link rel="alternate" hreflang="en" href="https://agent-domain-platforms.github.io/tablebranch/">
+  <link rel="alternate" hreflang="ko" href="https://agent-domain-platforms.github.io/tablebranch/ko/">
+  <link rel="alternate" hreflang="ja" href="https://agent-domain-platforms.github.io/tablebranch/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://agent-domain-platforms.github.io/tablebranch/">
+  <link rel="alternate" type="application/json" title="Agent operations" href="../agent.json">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="top">
+    <div class="wrap mast">
+      <a class="logo" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Tablebranch</a>
+      <nav class="main-links" aria-label="はじめる · 作業手順 · 対応範囲"><a href="#start">はじめる</a><a href="#workflows">作業手順</a><a href="#limits">対応範囲</a></nav>
+      <nav class="languages" aria-label="言語"><a href=".././" lang="en" hreflang="en">English</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a><a href="../ja/" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="hero">
+      <div>
+        <h1>次回に備え、卓ごとの記録を守る。</h1>
+        <p>Tablebranch は TRPG の GM とエージェントが使えるローカルツールです。欠席で何が変わるか確認し、分岐を試してから進行を記録します。資料や訂正が誰に届いたかも確認できます。</p>
+        <div class="actions"><a class="button" href="#start">サンプルを実行</a><a href="https://github.com/agent-domain-platforms/tablebranch/releases/tag/v0.2.0a1">リリース v0.2.0a1</a></div>
+      </div>
+      <aside class="ledger" aria-labelledby="sample-title">
+        <h2 id="sample-title">サンプルの実行結果</h2>
+        <p>同じシナリオを進める二つの卓のうち、一方で鍵の持ち主が欠席しました。</p>
+        <dl><div><dt>準備前</dt><dd>進行不可</dd></div><div><dt>準備後</dt><dd>条件付き</dd></div><div><dt>もう一方の卓</dt><dd>変更なし</dd></div></dl>
+      </aside>
+    </div>
+    <section class="section" id="start">
+      <h2>二つの卓で進むミステリーから開始</h2>
+      <p class="support">Python 3.12 以上 · 実行時の追加依存なし</p>
+      <p>指定バージョンの wheel をインストールし、それぞれ新しいディレクトリで実行します。二つ目の例ではキャンペーンのダッシュボード、Foundry ジャーナルと配布 CSV も生成します。</p>
+      <pre tabindex="0"><code>python -m pip install &quot;https://github.com/agent-domain-platforms/tablebranch/releases/download/v0.2.0a1/tablebranch-0.2.0a1-py3-none-any.whl&quot;
+tablebranch demo fog-harbor
+tablebranch campaign-demo harbor-campaign</code></pre>
+    </section>
+    <section class="section" id="workflows">
+      <h2>作業手順を選ぶ</h2>
+      <div class="route-links"><a href="#prepare-session">欠席者がいる次回を準備する</a><a href="#rehearse-branch">分岐を試してから進行を確定する</a><a href="#exchange-data">ジャーナルを交換し、配布 CSV を照合する</a></div>
+      <article class="workflow" id="prepare-session">
+        <div><h3>欠席者がいる次回を準備する</h3><p>欠席したプレイヤーの鍵を確認し、もう一方の卓の記録を保ちながら、訂正を受け取った人を確認します。</p><p><strong>入力.</strong> サギ卓（heron）の参加者と配布履歴。GM 用入力を brief.json として保存します。</p><p><a href="../inputs/brief.json" download>GM ブリーフの入力</a></p><p>進めなかった経路が条件付きで開きます。第5回に新規参加者への訂正が1件記録されています。プレビューや権限だけでは配布を確認できません。</p><p><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/docs/planning/session-walkthrough.md">二つの卓の進行例</a></p></div>
+        <div class="commands"><pre tabindex="0"><code>tablebranch --db fog-harbor/campaign.sqlite gm-brief brief.json</code></pre><p class="support">最初のサンプルの主な JSON 結果</p><pre tabindex="0"><code>{
+  &quot;before&quot;: &quot;blocked&quot;,
+  &quot;after&quot;: &quot;conditional&quot;,
+  &quot;other_team_preserved&quot;: true,
+  &quot;common_verified&quot;: true
+}</code></pre></div>
+      </article>
+      <article class="workflow" id="rehearse-branch">
+        <div><h3>分岐を試してから進行を確定する</h3><p>卓の状態をコピーして経路を順に確認します。途中の選択による変化を次の経路の条件に反映します。</p><p><strong>入力.</strong> 最初のサンプルにあるウ卓（cormorant）。確定前に経路入力を simulate.json として保存します。</p><p><a href="../inputs/simulate.json" download>分岐シミュレーションの入力</a></p><p>鍵を使う経路は保管室（vault）に到達します。統合例では立会い条件がない分岐が失敗します。確定する場合は、GM の確認後に検証値と現在のリビジョンを apply-simulation に渡します。</p><p>ソロプレイで自分が GM も務める場合は、<code>simulate</code> で候補の経路を試します。プレビューが成功しても、実際に選んだ経路だけを検証値と現在の卓のリビジョンを使って <code>apply-simulation</code> で確定します。</p><p><code>ruling</code> で裁定を記録し、訂正は同じ裁定 ID に <code>action: "correction"</code> で追加します。<code>advance</code> で次の回へ進めたら、<code>gm-brief</code> で最新の裁定を、<code>session-feed</code> で当初の結果と訂正をそれぞれ確認できます。</p><p><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/docs/campaign-workflow.md">分岐と裁定のガイド</a></p></div>
+        <div class="commands"><pre tabindex="0"><code>tablebranch --db fog-harbor/campaign.sqlite simulate simulate.json</code></pre><p class="support">主要な JSON 結果</p><pre tabindex="0"><code>{
+  &quot;scene&quot;: &quot;vault&quot;,
+  &quot;committable&quot;: true,
+  &quot;issue&quot;: null
+}</code></pre></div>
+      </article>
+      <article class="workflow" id="exchange-data">
+        <div><h3>ジャーナルを交換し、配布 CSV を照合する</h3><p>選択した裁定と出来事を Foundry のジャーナル JSON に出力し、配布表は別に卓とセッションを指定して照合します。</p><p><strong>入力.</strong> 統合例の journal.json と deliveries.csv。CSV のコマンドは examples/ があるソース取得先で実行します。</p><p>HTML テキスト形式のページを3件出力します。CSV の7行が一致し、過去の未確認記録1件は未確認のままです。セッションが違う場合は確認が必要です。</p><p>同じコマンドで <code>--session 5</code> を <code>--session 4</code> に変えると、終了コードは 1 になり、対象行に <code>wrong_team_or_session</code> が表示されます。</p><p><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/examples/expanded-campaign.md">Foundry と表計算の例</a></p></div>
+        <div class="commands"><pre tabindex="0"><code>python examples/compare_delivery_csv.py --db harbor-campaign/campaign.sqlite --team heron --session 5 --csv harbor-campaign/deliveries.csv</code></pre><p class="support">主要な JSON 結果</p><pre tabindex="0"><code>{
+  &quot;gm_only&quot;: true,
+  &quot;needs_review&quot;: false
+}</code></pre></div>
+      </article>
+    </section>
+    <section class="section" id="limits"><h2>対応範囲</h2><ul class="limits"><li>ローカルファイルと明示した条件を扱います。選んだ経路と効果を検査し、プレイヤーの選択をすべて予測するものではありません。</li><li>Foundry v13 のワールド JournalEntry のテキスト JSON をオフラインで確認しました。Scene の移動、ライブ同期、実機での動作とプレイヤー権限は未検証です。</li><li>DB、ダッシュボード、GM 向けレポートは非公開です。対象者向けに検証した資料だけを共有してください。CSV 照合で配布や確認は行いません。</li><li>例は架空のデータです。実際のプレイや外部での利用はこの例では検証していません。</li></ul></section>
+    <section class="section sources" id="agent">
+      <div><h2>エージェント向け</h2><p>静的な操作一覧で入力と例を確認し、インストール済み CLI の capabilities で実際の対応操作を確認できます。</p><p><a href="../agent.json">Agent JSON</a> · <a href="../llms.txt">llms.txt</a></p><pre tabindex="0"><code>tablebranch capabilities</code></pre></div>
+      <div><h2>固定バージョンの資料</h2><ul><li><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/README.md">タグ付き README</a></li><li><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/docs/campaign-workflow.md">キャンペーン操作ガイド</a></li><li><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/docs/planning/session-walkthrough.md">二つの卓の進行例</a></li><li><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/docs/compare-delivery-csv.md">CSV 照合ガイド</a></li><li><a href="https://github.com/agent-domain-platforms/tablebranch/releases/tag/v0.2.0a1">リリースファイル</a></li></ul></div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="https://github.com/agent-domain-platforms/tablebranch">Tablebranch on GitHub</a> <span>v0.2.0a1 · MIT</span></footer>
+</body>
+</html>
