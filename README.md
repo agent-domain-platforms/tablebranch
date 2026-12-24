@@ -40,6 +40,8 @@ Save `{"team":"heron"}` as `team.json`. `inspect` is GM-only and includes histor
 
 ## For agents
 
+Use the [standalone TRPG session-prep skill](skills/trpg-session-prep/SKILL.md) to handle a missing player, rehearse a branch before recording play, or reconcile a session delivery CSV. It includes the pinned inputs and local commands for v0.2.0a1.
+
 - **한국어** · “결석자가 열쇠를 가진 팀의 다음 회차만 준비해 줘.” 먼저 `tablebranch capabilities`, 자체 예제는 `tablebranch demo fog-harbor`. 원고·메모의 출처와 수신자를 검토한 뒤 명시적 조건을 입력한다. 외부 발송·자동 룰북 판정은 지원하지 않는다. [이용 흐름](docs/planning/session-walkthrough.md)
 - **English** · “Prepare next session for the team whose key holder is absent.” Start with `tablebranch capabilities` and `tablebranch demo fog-harbor`. Preserve the original and prepare local recipient-specific text. Live VTT and automatic delivery are outside this release.
 - **日本語** · 「鍵を持つ人が欠席する卓だけ、次回の準備をして。」最初に `tablebranch capabilities` と `tablebranch demo fog-harbor`。根拠と配布先を確認し、ローカルで受取人別のテキストを作成する。外部送信や画像内の秘密の判定には対応しない。
