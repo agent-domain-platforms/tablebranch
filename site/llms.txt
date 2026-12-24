@@ -22,3 +22,5 @@
 - [日本語](https://agent-domain-platforms.github.io/tablebranch/ja/)
 
 Run `tablebranch capabilities` after installation. Inputs and campaign artifacts are local and GM-only unless explicitly exported for a player. Foundry Scene transfer, live synchronization and real-game verification are outside this release evidence.
+
+Use the task index for argument arrays, pinned file URLs and SHA-256 values. Each workflow uses a separate empty folder. The CSV workflow requires only one separately saved and verified helper alongside the installed wheel. Exit code 1 for the wrong-session example means the GM should review the mismatch.

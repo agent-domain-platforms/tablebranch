@@ -11,6 +11,23 @@
     "ja": "https://agent-domain-platforms.github.io/tablebranch/ja/"
   },
   "install_command": "python -m pip install \"https://github.com/agent-domain-platforms/tablebranch/releases/download/v0.2.0a1/tablebranch-0.2.0a1-py3-none-any.whl\"",
+  "install": {
+    "wheel": {
+      "url": "https://github.com/agent-domain-platforms/tablebranch/releases/download/v0.2.0a1/tablebranch-0.2.0a1-py3-none-any.whl",
+      "save_as": "tablebranch-0.2.0a1-py3-none-any.whl",
+      "sha256": "a58f87b35ae194d24e4fefcb7d2ad0bb1695ce5dc62f24ba129f7909c0a43bcd"
+    },
+    "argv": ["python", "-m", "pip", "install", "--no-index", "--no-deps", "tablebranch-0.2.0a1-py3-none-any.whl"],
+    "expected_exit": 0,
+    "verification": {"argv": ["tablebranch", "capabilities"], "expected_exit": 0, "expected_json_subset": {"version": "0.2.0a1"}}
+  },
+  "execution_conventions": {
+    "working_directory": "For each workflow, create and enter a separate empty folder. All save_as paths and argv file arguments are relative to that folder.",
+    "runtime": "Use the Python environment where the wheel is installed for both python and tablebranch.",
+    "files": "Save only the named files from the listed URLs. Verify SHA-256 on the original bytes before use. Do not execute an asset if its digest differs or its source is not trusted.",
+    "confirmation": "A successful preview is not approval to record play or disclose information. Preserve GM-only data and obtain human GM confirmation before applying a live decision.",
+    "hold": "Stop a planned operation on an unexpected exit, scope or output. Review with the GM before retrying. Exit 1 in the wrong-session CSV example is an expected review outcome."
+  },
   "cli_discovery": [
     "tablebranch",
     "capabilities"
@@ -34,7 +51,21 @@
         "other_team_preserved": true,
         "common_verified": true
       },
-      "check": "The initial demo response summarizes the branch. gm-brief exposes recipient correction lists."
+      "check": "The initial demo response summarizes the branch. gm-brief exposes recipient correction lists.",
+      "execution": {
+        "assets": [
+          {
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/tablebranch/e022eb79e965586cef00fa102c7459cb95de50a9/site/inputs/brief.json",
+            "save_as": "brief.json",
+            "sha256": "a7e2c5e3ebf7d8d3aec2eec33e08974997e9f77a928b65cbf65c748760b62997"
+          }
+        ],
+        "steps": [
+          {"argv": ["tablebranch", "demo", "fog-harbor"], "expected_exit": 0, "expected_json_subset": {"before": "blocked", "after": "conditional", "other_team_preserved": true, "common_verified": true}},
+          {"argv": ["tablebranch", "--db", "fog-harbor/campaign.sqlite", "gm-brief", "brief.json"], "expected_exit": 0, "expected_json_subset": {"gm_only": true, "basis": {"session": 5}}}
+        ],
+        "hold": "If preparation does not verify or another team changed, stop before using handouts. Recipient history must not be treated as permission to disclose."
+      }
     },
     {
       "id": "rehearse-branch",
@@ -73,6 +104,20 @@
         "correction": {"operation": "ruling", "action": "correction", "repeat_original_ruling_id": true},
         "next_session_latest": {"operation": "gm-brief", "field": "rulings"},
         "chronological_history": {"operation": "session-feed", "field": "entries"}
+      },
+      "execution": {
+        "assets": [
+          {
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/tablebranch/e022eb79e965586cef00fa102c7459cb95de50a9/site/inputs/simulate.json",
+            "save_as": "simulate.json",
+            "sha256": "36c0c0463d1791cd66238d09422e5a58cbe3df0d5948663575379171bdce6c0c"
+          }
+        ],
+        "steps": [
+          {"argv": ["tablebranch", "demo", "fog-harbor"], "expected_exit": 0, "expected_json_subset": {"before": "blocked", "other_team_preserved": true}},
+          {"argv": ["tablebranch", "--db", "fog-harbor/campaign.sqlite", "simulate", "simulate.json"], "expected_exit": 0, "expected_json_subset": {"scene": "vault", "committable": true, "issue": null}}
+        ],
+        "hold": "Do not apply the route if the result is not committable, the revision changed, or the GM has not confirmed the chosen play."
       }
     },
     {
@@ -94,7 +139,8 @@
       "spreadsheet": {
         "file": "deliveries.csv",
         "command": "python examples/compare_delivery_csv.py --db harbor-campaign/campaign.sqlite --team heron --session 5 --csv harbor-campaign/deliveries.csv",
-        "working_directory": "source checkout containing the example script",
+        "working_directory": "the new workflow folder containing the generated campaign and the verified helper at examples/compare_delivery_csv.py",
+        "helper_shipped_in_wheel": false,
         "check_result": {
           "gm_only": true,
           "needs_review": false
@@ -106,7 +152,22 @@
           "row_result": "wrong_team_or_session"
         }
       },
-      "dashboard": "campaign.html"
+      "dashboard": "campaign.html",
+      "execution": {
+        "assets": [
+          {
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/tablebranch/5c797a0f98b29da7aa6a1db44901000b3224a6b7/examples/compare_delivery_csv.py",
+            "save_as": "examples/compare_delivery_csv.py",
+            "sha256": "e6eb22087093c9be953f26a0794c99a885b2f29ac7e276b522e78297df027eff"
+          }
+        ],
+        "steps": [
+          {"argv": ["tablebranch", "campaign-demo", "harbor-campaign"], "expected_exit": 0, "expected_json_subset": {"unmet_branch": "condition_failure", "branch_scene": "vault"}},
+          {"argv": ["python", "examples/compare_delivery_csv.py", "--db", "harbor-campaign/campaign.sqlite", "--team", "heron", "--session", "5", "--csv", "harbor-campaign/deliveries.csv"], "expected_exit": 0, "expected_json_subset": {"gm_only": true, "needs_review": false}, "expected_row_count": 7, "expected_unconfirmed_rows": 1},
+          {"argv": ["python", "examples/compare_delivery_csv.py", "--db", "harbor-campaign/campaign.sqlite", "--team", "heron", "--session", "4", "--csv", "harbor-campaign/deliveries.csv"], "expected_exit": 1, "expected_json_subset": {"gm_only": true, "needs_review": true}, "expected_row_result": "wrong_team_or_session"}
+        ],
+        "hold": "Review mismatched scope or unresolved CSV rows with the GM. Do not promote unconfirmed observations or expose reports to recipients. Host behavior and player permissions are not verified."
+      }
     }
   ],
   "scope": {

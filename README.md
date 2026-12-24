@@ -2,6 +2,8 @@
 
 Prepare the next TRPG session from a GM’s existing notes, check a change for one team, and reread the exact local handouts before sharing. Keep actual events and disclosures for the next session. Tablebranch 0.2.0a1 runs offline on Python 3.12+ with no runtime dependencies.
 
+[Official task guides](https://agent-domain-platforms.github.io/tablebranch/#workflows) · [Agent JSON](https://agent-domain-platforms.github.io/tablebranch/agent.json) · [Supported scope](https://agent-domain-platforms.github.io/tablebranch/#limits)
+
 ## Rehearse a route and run the campaign
 
 ```sh
@@ -56,6 +58,8 @@ print(session["team"]["inventory"])
 ## Reconcile player corrections with a spreadsheet
 
 Compare a local UTF-8 CSV exported from Google Sheets or another spreadsheet against one team’s saved Tablebranch disclosure history. The GM can review confirmed, corrected, unconfirmed and conflicting rows without editing the sheet or campaign. [Run the CSV example](docs/compare-delivery-csv.md).
+
+With the release wheel installed, the [portable CSV guide](https://agent-domain-platforms.github.io/tablebranch/#exchange-data) uses one pinned helper file saved under `examples/` in a new working folder. The Agent JSON lists the file and wheel SHA-256 values.
 
 - **한국어** · 복귀자와 신규 참가자 중 누가 정정 내용을 받았는지 CSV와 회차 기록을 대조한다.
 - **English** · Check who received a correction and whose delivery is still unconfirmed.
