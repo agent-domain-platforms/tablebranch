@@ -38,8 +38,8 @@
     <section class="section" id="start">
       <h2>Start with the two-party mystery</h2>
       <p class="support">Python 3.12+ · No runtime dependencies</p>
-      <p>Install the pinned release wheel. Run both examples in new directories. The first is the original mystery. The second creates the campaign dashboard, selected Foundry journal text and the delivery CSV.</p>
-      <pre tabindex="0"><code>python -m pip install &quot;https://github.com/agent-domain-platforms/tablebranch/releases/download/v0.2.0a1/tablebranch-0.2.0a1-py3-none-any.whl&quot;
+      <p>Start each workflow in a separate empty folder. Save the <a href="https://github.com/agent-domain-platforms/tablebranch/releases/download/v0.2.0a1/tablebranch-0.2.0a1-py3-none-any.whl">pinned release wheel</a> there and verify its SHA-256 against the <a href="./agent.json">Agent JSON</a> before installing. Run only the setup for the workflow you are following.</p>
+      <pre tabindex="0"><code>python -m pip install --no-index --no-deps tablebranch-0.2.0a1-py3-none-any.whl
 tablebranch demo fog-harbor
 tablebranch campaign-demo harbor-campaign</code></pre>
     </section>
@@ -64,7 +64,7 @@ tablebranch campaign-demo harbor-campaign</code></pre>
 }</code></pre></div>
       </article>
       <article class="workflow" id="exchange-data">
-        <div><h3>Exchange journal text and reconcile a CSV</h3><p>Export selected rulings and events as a Foundry JournalEntry. Separately check spreadsheet delivery observations against the saved team and session.</p><p><strong>Input.</strong> The integrated example creates journal.json and deliveries.csv. Run the CSV script from the source checkout containing examples/.</p><p>The journal has three HTML-format text pages. The CSV comparison matches seven rows, including one historical unconfirmed observation. A scope mismatch needs review. Matching an unconfirmed row does not confirm it.</p><p>Run the same command with <code>--session 4</code> instead of <code>--session 5</code>. It exits with code 1 and marks the rows <code>wrong_team_or_session</code> for review.</p><p><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/examples/expanded-campaign.md">Foundry and spreadsheet example</a></p></div>
+        <div><h3>Exchange journal text and reconcile a CSV</h3><p>Export selected rulings and events as a Foundry JournalEntry. Separately check spreadsheet delivery observations against the saved team and session.</p><p><strong>Input.</strong> The integrated example creates journal.json and deliveries.csv. Save the <a href="https://raw.githubusercontent.com/agent-domain-platforms/tablebranch/5c797a0f98b29da7aa6a1db44901000b3224a6b7/examples/compare_delivery_csv.py">pinned CSV helper</a> as <code>examples/compare_delivery_csv.py</code> in the same workflow folder. It ships separately from the wheel. Verify the helper’s trusted source and SHA-256 in <a href="./agent.json">Agent JSON</a> before running it with the same Python environment. A source checkout is optional.</p><p>The journal has three HTML-format text pages. The CSV comparison matches seven rows, including one historical unconfirmed observation. A scope mismatch needs review. Matching an unconfirmed row does not confirm it.</p><p>Run the same command with <code>--session 4</code> instead of <code>--session 5</code>. It exits with code 1 and marks the rows <code>wrong_team_or_session</code> for review.</p><p><a href="https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/examples/expanded-campaign.md">Foundry and spreadsheet example</a></p></div>
         <div class="commands"><pre tabindex="0"><code>python examples/compare_delivery_csv.py --db harbor-campaign/campaign.sqlite --team heron --session 5 --csv harbor-campaign/deliveries.csv</code></pre><p class="support">Selected result fields</p><pre tabindex="0"><code>{
   &quot;gm_only&quot;: true,
   &quot;needs_review&quot;: false
