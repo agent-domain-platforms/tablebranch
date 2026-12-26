@@ -144,9 +144,70 @@
       "source_example": "https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/examples/expanded-campaign.md",
       "foundry": {
         "file": "journal.json",
-        "operation": "journal-import",
+        "operation": "journal-export",
+        "direction": "campaign-demo writes harbor-campaign/journal.json from selected rulings and events. The separate page-selection example starts from a synthetic JournalEntry in the document field of a journal-import request. A bare JournalEntry is not a complete import request.",
         "format": "JournalEntry HTML text pages",
-        "live_host_verified": false
+        "live_host_verified": false,
+        "selected_pages": {
+          "docs": "https://agent-domain-platforms.github.io/tablebranch/#journal-pages",
+          "working_directory": "Separate new empty local GM folder. No spreadsheet, source checkout or live server required.",
+          "gm_only": true,
+          "automatic_confirmation": false,
+          "scope": "Foundry v13 world JournalEntry text pages with text.format 1. Zero-based source index 1 becomes imported index 0. Text is normalized. Scenes, live synchronization and host permission verification are outside this example.",
+          "assets": [
+            {
+              "url": "https://agent-domain-platforms.github.io/tablebranch/inputs/journal-import.json",
+              "save_as": "journal-import.json",
+              "sha256": "e95007d7619364aa6a3864b96cb44a2fd4f72fa2de41cfb7d5e9486365a26822"
+            },
+            {
+              "url": "https://agent-domain-platforms.github.io/tablebranch/inputs/journal-export.json",
+              "save_as": "journal-export.json",
+              "sha256": "f9b67fafae010edb04c9290e92dc27d26735c243b8379b2a655511961d07e1e0"
+            }
+          ],
+          "steps": [
+            {
+              "argv": ["tablebranch", "demo", "journal-lab"],
+              "expected_exit": 0,
+              "expected_json_subset": {"resumed": {"team": "heron", "revision": 17}}
+            },
+            {
+              "argv": ["tablebranch", "--db", "journal-lab/campaign.sqlite", "journal-import", "journal-import-reviewed.json"],
+              "requires_explicit_gm_action": "After reviewing team heron, revision 17 and only source page 1, have the GM save a separate copy of journal-import.json as journal-import-reviewed.json with only confirmation changed from pending to gm. Stop if not approved.",
+              "expected_exit": 0,
+              "expected_json_subset": {"id": "watch-log", "revision": 18, "pages": 1, "omitted": 2, "duplicate": false}
+            },
+            {
+              "argv": ["tablebranch", "--db", "journal-lab/campaign.sqlite", "journal-export", "journal-export.json", "--output", "watch.json"],
+              "expected_exit": 2,
+              "expected_json_subset": {"ok": false, "error": {"kind": "ProjectError", "message": "GM confirmation required"}},
+              "must_not_create": "watch.json"
+            },
+            {
+              "argv": ["tablebranch", "--db", "journal-lab/campaign.sqlite", "journal-export", "journal-export-reviewed.json", "--output", "watch.json"],
+              "requires_explicit_gm_action": "Pause for a separate human GM decision on imported page 0 and the new local path. Only the GM may save journal-export-reviewed.json from journal-export.json with confirmation changed to gm.",
+              "expected_exit": 0,
+              "expected_json_subset": {"gm_only": true, "revision": 18, "written": true},
+              "document_checks": {
+                "file": "watch.json",
+                "page_count": 1,
+                "page_name": "Bell watch",
+                "html_text": "<p>The bell rang twice.</p>",
+                "entry_and_page_ownership": {"default": 0},
+                "entry_and_page_flags": {},
+                "must_exclude": ["Closed room", "Hidden register", "omit-first-page", "omit-last-page", "SyntheticUser001", "omit-entry-flag", "omit-page-flag", "KeepPage00000002"]
+              }
+            }
+          ],
+          "existing_path_check": {
+            "argv": ["tablebranch", "--db", "journal-lab/campaign.sqlite", "journal-export", "journal-export-reviewed.json", "--output", "watch.json"],
+            "expected_exit": 2,
+            "expected_json_subset": {"ok": false, "error": {"kind": "FileExistsError"}},
+            "preserve": "The existing file must be byte-identical. Never delete or overwrite the original to retry."
+          },
+          "hold": "Never set confirmation on behalf of the GM. Stop on a missing decision, wrong team or revision, checksum mismatch, rejected markup, or unexpected output. Recheck the imported page list before choosing any new destination."
+        }
       },
       "spreadsheet": {
         "file": "deliveries.csv",

@@ -70,6 +70,24 @@ tablebranch campaign-demo harbor-campaign</code></pre>
   &quot;needs_review&quot;: false
 }</code></pre></div>
       </article>
+      <article class="workflow" id="journal-pages">
+        <div>
+          <h3>Foundry 저널에서 텍스트 한 페이지만 선택하기</h3>
+          <p>통합 예제의 <code>journal.json</code>은 플레이 기록으로 만든 출력입니다. 별도의 빈 폴더에 아래 합성 요청 두 개를 저장하고 <a href="../agent.json">Agent JSON</a>의 SHA-256과 대조하세요. 가져올 저널은 요청의 <code>document</code>에 넣습니다. 페이지 번호는 0부터 시작합니다.</p>
+          <p><a href="../inputs/journal-import.json" download>가져오기 요청</a> · <a href="../inputs/journal-export.json" download>내보내기 요청</a></p>
+          <p>GM이 <code>heron</code> 팀의 리비전 17과 원본 페이지 1을 검토합니다. 명시적으로 승인한 경우에만 GM이 가져오기 사본의 <code>confirmation</code>을 <code>pending</code>에서 <code>gm</code>으로 바꾸고 <code>journal-import-reviewed.json</code>으로 저장합니다. 세 페이지 중 한 페이지만 저장됩니다.</p>
+          <p>내보내기 대기 요청은 종료 코드 2와 <code>GM confirmation required</code>를 반환하며 파일을 만들지 않습니다. 여기서 멈추고 GM이 가져온 페이지 0과 새 파일명을 검토합니다. 별도 승인 후 GM이 같은 필드만 바꾼 <code>journal-export-reviewed.json</code>을 저장합니다.</p>
+          <p><code>watch.json</code>에 ‘Bell watch’ 한 페이지만 있고 저널과 페이지의 권한이 모두 <code>{&quot;default&quot;:0}</code>이며 flags가 비었는지 확인하세요. 기존 경로로 다시 쓰면 종료 코드 2를 반환하고 기존 파일을 보존합니다. 정리한 텍스트 파일은 GM 전용입니다. 실제 호스트 권한과 Foundry Scene은 검증 범위 밖입니다.</p>
+        </div>
+        <div class="commands">
+          <pre tabindex="0"><code>tablebranch demo journal-lab</code></pre>
+          <p class="support">가져오기 승인 후 실행합니다. 두 번째 명령은 내보내기를 거절해야 합니다.</p>
+          <pre tabindex="0"><code>tablebranch --db journal-lab/campaign.sqlite journal-import journal-import-reviewed.json
+tablebranch --db journal-lab/campaign.sqlite journal-export journal-export.json --output watch.json</code></pre>
+          <p class="support">내보내기 별도 승인 후에만 실행합니다.</p>
+          <pre tabindex="0"><code>tablebranch --db journal-lab/campaign.sqlite journal-export journal-export-reviewed.json --output watch.json</code></pre>
+        </div>
+      </article>
     </section>
     <section class="section" id="limits"><h2>지원 범위</h2><ul class="limits"><li>로컬 파일과 명시한 조건을 처리합니다. 선택한 경로와 효과를 점검하며 가능한 모든 플레이 선택을 예측하지는 않습니다.</li><li>Foundry v13 월드 JournalEntry의 텍스트 JSON을 오프라인으로 검증했습니다. Foundry Scene 이동, 실시간 동기화, 실제 호스트 동작 및 플레이어 권한은 검증 범위 밖입니다.</li><li>DB·대시보드·GM 보고서에는 비공개 정보가 있습니다. 해당 수신자용으로 검증한 핸드아웃만 공유하세요. CSV 대조는 발송하거나 전달을 확정하지 않습니다.</li><li>예제는 합성 자료입니다. 실제 게임 운영이나 외부 사용은 이 예제로 검증하지 않았습니다.</li></ul></section>
     <section class="section sources" id="agent">
