@@ -5,6 +5,18 @@
   "release": "https://github.com/agent-domain-platforms/tablebranch/releases/tag/v0.2.0a1",
   "python": ">=3.12",
   "local_only": true,
+  "skill": {
+    "name": "trpg-session-prep",
+    "url": "https://raw.githubusercontent.com/agent-domain-platforms/tablebranch/bcbd70aa3fc650bd5597e39235266279661cc86f/skills/trpg-session-prep/SKILL.md",
+    "path": "skills/trpg-session-prep/SKILL.md",
+    "commit": "bcbd70aa3fc650bd5597e39235266279661cc86f",
+    "sha256": "1982eb61220695590399cefbab272c6a7f78bdb227667491cc37367d9f797736",
+    "license": "MIT",
+    "optional": true,
+    "included_in_wheel": false,
+    "compatible_version": "0.2.0a1",
+    "workflow_ids": ["prepare-session", "rehearse-branch", "exchange-data"]
+  },
   "locale_pages": {
     "en": "https://agent-domain-platforms.github.io/tablebranch/",
     "ko": "https://agent-domain-platforms.github.io/tablebranch/ko/",
