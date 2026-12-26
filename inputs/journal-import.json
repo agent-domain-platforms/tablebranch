@@ -1,0 +1,35 @@
+{
+  "team": "heron",
+  "expected": 17,
+  "request": "lab-import-log",
+  "confirmation": "pending",
+  "id": "watch-log",
+  "pages": [1],
+  "document": {
+    "name": "Clocktower log",
+    "ownership": {"default": 3, "SyntheticUser001": 3},
+    "flags": {"world": {"memo": "omit-entry-flag"}},
+    "pages": [
+      {
+        "_id": "OmitPage00000001",
+        "name": "Closed room",
+        "type": "text",
+        "text": {"format": 1, "content": "<p>omit-first-page</p>"}
+      },
+      {
+        "_id": "KeepPage00000002",
+        "name": "Bell watch",
+        "type": "text",
+        "ownership": {"default": 3, "SyntheticUser001": 3},
+        "flags": {"world": {"memo": "omit-page-flag"}},
+        "text": {"format": 1, "content": "<p>The bell rang <strong>twice</strong>.</p>"}
+      },
+      {
+        "_id": "OmitPage00000003",
+        "name": "Hidden register",
+        "type": "text",
+        "text": {"format": 1, "content": "<p>omit-last-page</p>"}
+      }
+    ]
+  }
+}

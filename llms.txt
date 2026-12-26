@@ -7,6 +7,7 @@
 - [Prepare an absent player's session](https://agent-domain-platforms.github.io/tablebranch/#prepare-session): Check conditional routes and participant-specific corrections.
 - [Rehearse a branch](https://agent-domain-platforms.github.io/tablebranch/#rehearse-branch): Check a chosen route and obtain explicit GM confirmation before recording play.
 - [Exchange journals and compare delivery CSV](https://agent-domain-platforms.github.io/tablebranch/#exchange-data): Offline Foundry v13 JournalEntry text exchange and separate team-scoped CSV comparison.
+- [Select one Foundry journal text page](https://agent-domain-platforms.github.io/tablebranch/#journal-pages): Import a synthetic page, check rejection while approval is pending, then review a separate GM-only export for omitted pages and reset ownership. The campaign demo’s journal.json is an output.
 
 ## Agent references
 
