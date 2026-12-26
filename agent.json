@@ -206,7 +206,7 @@
             "expected_json_subset": {"ok": false, "error": {"kind": "FileExistsError"}},
             "preserve": "The existing file must be byte-identical. Never delete or overwrite the original to retry."
           },
-          "hold": "Never set confirmation on behalf of the GM. Stop on a missing decision, wrong team or revision, checksum mismatch, rejected markup, or unexpected output. Recheck the imported page list before choosing any new destination."
+          "hold": "Never set confirmation on behalf of the GM. Stop on a missing decision, wrong team or revision, checksum mismatch, rejected markup, or unexpected output. Recheck the imported page list before choosing any new destination. Keep the GM-only export private. Omitting pages and resetting ownership do not remove the journal title, the selected page title or its normalized body. Do not forward the file to players. Have the GM check both titles and the body for spoilers and prepare a separate player handout."
         }
       },
       "spreadsheet": {

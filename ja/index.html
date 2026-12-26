@@ -77,7 +77,8 @@ tablebranch campaign-demo harbor-campaign</code></pre>
           <p><a href="../inputs/journal-import.json" download>取り込み用</a> · <a href="../inputs/journal-export.json" download>書き出し用</a></p>
           <p>GM が卓 <code>heron</code> のリビジョン 17 と元のページ 1 を確認します。明示的に承認した場合だけ、GM が取り込み用ファイルの <code>confirmation</code> を <code>pending</code> から <code>gm</code> に変更し、<code>journal-import-reviewed.json</code> として保存します。3ページ中1ページを取り込みます。</p>
           <p>承認待ちの書き出しは終了コード 2 と <code>GM confirmation required</code> を返し、ファイルを作りません。ここで止まり、GM が取り込み後のページ 0 と新しいファイル名を確認します。個別に承認した後、GM が同じ項目だけ変更した <code>journal-export-reviewed.json</code> を保存します。</p>
-          <p><code>watch.json</code> が「Bell watch」の1ページだけで、文書とページの権限がともに <code>{&quot;default&quot;:0}</code>、flags が空であることを確認します。既存のパスでは終了コード 2 となり、元の内容が保持されます。整形後のテキストは GM 専用です。実機の権限と Foundry Scene は対象外です。</p>
+          <p><code>watch.json</code> が「Bell watch」の1ページだけで、文書とページの権限がともに <code>{&quot;default&quot;:0}</code>、flags が空であることを確認します。既存のパスでは終了コード 2 となり、元の内容が保持されます。実機の権限と Foundry Scene は対象外です。</p>
+          <p><strong>出力は GM 専用です。</strong>他のページを除いても、ジャーナルのタイトルと選択したページのタイトル・本文は残ります。権限を初期化しても秘密は消えません。ファイルは非公開にし、両方のタイトルと本文を確認してからプレイヤー用の資料を別に作成してください。</p>
         </div>
         <div class="commands">
           <pre tabindex="0"><code>tablebranch demo journal-lab</code></pre>

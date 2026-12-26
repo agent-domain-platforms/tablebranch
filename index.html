@@ -77,7 +77,8 @@ tablebranch campaign-demo harbor-campaign</code></pre>
           <p><a href="./inputs/journal-import.json" download>Import request</a> · <a href="./inputs/journal-export.json" download>Export request</a></p>
           <p>The GM reviews team <code>heron</code> at revision 17 and selects source page 1. Only after explicit approval, the GM saves an import copy as <code>journal-import-reviewed.json</code>, changing only <code>confirmation</code> from <code>pending</code> to <code>gm</code>. Import retains one page and omits two.</p>
           <p>The pending export must exit 2 with <code>GM confirmation required</code> and leave no file. Stop here for the GM to review imported page 0 and the new filename. Only with separate approval may the GM save <code>journal-export-reviewed.json</code> with the same one-field change.</p>
-          <p>Check that <code>watch.json</code> contains only “Bell watch” and that entry and page ownership both equal <code>{&quot;default&quot;:0}</code>. Flags are empty. An existing path causes exit 2 and preserves its contents. Keep this normalized text with the GM. Live host permissions and Foundry Scenes are outside this example.</p>
+          <p>Check that <code>watch.json</code> contains only “Bell watch” and that entry and page ownership both equal <code>{&quot;default&quot;:0}</code>. Flags are empty. An existing path causes exit 2 and preserves its contents. Live host permissions and Foundry Scenes are outside this example.</p>
+          <p><strong>GM only.</strong> Even when other pages are omitted, the journal title, selected page title and body remain. Resetting ownership cannot remove spoilers. Keep this file private. Review both titles and the body before preparing a separate player handout.</p>
         </div>
         <div class="commands">
           <pre tabindex="0"><code>tablebranch demo journal-lab</code></pre>
