@@ -7,10 +7,10 @@
   "local_only": true,
   "skill": {
     "name": "trpg-session-prep",
-    "url": "https://raw.githubusercontent.com/agent-domain-platforms/tablebranch/bcbd70aa3fc650bd5597e39235266279661cc86f/skills/trpg-session-prep/SKILL.md",
+    "url": "https://raw.githubusercontent.com/agent-domain-platforms/tablebranch/5992a787c357f56175a33dc736e752efeca636f2/skills/trpg-session-prep/SKILL.md",
     "path": "skills/trpg-session-prep/SKILL.md",
-    "commit": "bcbd70aa3fc650bd5597e39235266279661cc86f",
-    "sha256": "1982eb61220695590399cefbab272c6a7f78bdb227667491cc37367d9f797736",
+    "commit": "5992a787c357f56175a33dc736e752efeca636f2",
+    "sha256": "c1ebe998efbd27b2a025c1ffda2dd659832cf13e8e051f00e878a509c0e76329",
     "license": "MIT",
     "optional": true,
     "included_in_wheel": false,
