@@ -11,7 +11,7 @@
 
 ## Agent references
 
-- [Optional TRPG session prep Skill](https://raw.githubusercontent.com/agent-domain-platforms/tablebranch/bcbd70aa3fc650bd5597e39235266279661cc86f/skills/trpg-session-prep/SKILL.md): Handle absences, rehearse a branch or review delivery CSVs. This guide is separate from the v0.2.0a1 wheel.
+- [Optional TRPG session prep Skill](https://raw.githubusercontent.com/agent-domain-platforms/tablebranch/5992a787c357f56175a33dc736e752efeca636f2/skills/trpg-session-prep/SKILL.md): Handle absences, rehearse a branch, review delivery CSVs or transfer one selected Foundry journal text page offline. This guide is separate from the v0.2.0a1 wheel.
 - [Machine-readable task index](https://agent-domain-platforms.github.io/tablebranch/agent.json)
 - [Tagged operation guide](https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/docs/campaign-workflow.md)
 - [Tagged campaign example](https://github.com/agent-domain-platforms/tablebranch/blob/v0.2.0a1/examples/expanded-campaign.md)
