@@ -57,6 +57,10 @@ print(session["basis"]["session"])
 print(session["team"]["inventory"])
 ```
 
+## Resume a solo or group session from one private Markdown note
+
+[Create a GM recap for Obsidian or a text editor](examples/gm-recap.md) from one team’s recorded scene changes and ruling history. The source example keeps rehearsals out of the note and labels corrections. Open the file manually and keep it private. The script ships separately from the 0.2.0a1 wheel and has no vault integration.
+
 ## Reconcile player corrections with a spreadsheet
 
 Compare a local UTF-8 CSV exported from Google Sheets or another spreadsheet against one team’s saved Tablebranch disclosure history. The GM can review confirmed, corrected, unconfirmed and conflicting rows without editing the sheet or campaign. [Run the CSV example](docs/compare-delivery-csv.md).
