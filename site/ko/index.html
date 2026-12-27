@@ -89,6 +89,20 @@ tablebranch --db journal-lab/campaign.sqlite journal-export journal-export.json 
           <pre tabindex="0"><code>tablebranch --db journal-lab/campaign.sqlite journal-export journal-export-reviewed.json --output watch.json</code></pre>
         </div>
       </article>
+      <article class="workflow" id="gm-recap">
+        <div>
+          <h3>지난 세션은 어디서 끝났나요?</h3>
+          <p>솔로 플레이나 다음 모임을 재개하기 전에 한 팀의 실제 이동과 판정 변경을 확인하세요. Obsidian 같은 Markdown 편집기에서 <code>next-session/gm-recap.md</code>를 직접 열어 볼 수 있습니다.</p>
+          <p><strong>GM만 보는 기록입니다. 판정 문구에서 부호와 문장부호가 빠지므로 주사위 식과 정확한 판정은 원장에서 확인하세요.</strong></p>
+          <p>별도 스크립트를 보관함 밖에 저장한 뒤 SHA-256을 대조하세요. <a href="../agent.json">Agent JSON</a></p>
+          <p><a href="https://github.com/agent-domain-platforms/tablebranch/blob/1d4330149551d77546c38c022b8d11319e21a407/examples/gm-recap.md">실행 안내</a> · <a href="https://raw.githubusercontent.com/agent-domain-platforms/tablebranch/1d4330149551d77546c38c022b8d11319e21a407/examples/gm_recap.py">gm_recap.py</a></p>
+        </div>
+        <div class="commands">
+          <pre tabindex="0"><code>tablebranch campaign-demo fog-harbor
+python gm_recap.py --db fog-harbor/campaign.sqlite --team cormorant --out-dir next-session</code></pre>
+          <p class="support"><code>visit-counter</code> 다음에 <code>door</code>가 나오고 <code>tide</code>의 최신 결과가 ‘판독 성공’인지 확인하세요. 매번 새 출력 폴더가 필요합니다.</p>
+        </div>
+      </article>
     </section>
     <section class="section" id="limits"><h2>지원 범위</h2><ul class="limits"><li>로컬 파일과 명시한 조건을 처리합니다. 선택한 경로와 효과를 점검하며 가능한 모든 플레이 선택을 예측하지는 않습니다.</li><li>Foundry v13 월드 JournalEntry의 텍스트 JSON을 오프라인으로 검증했습니다. Foundry Scene 이동, 실시간 동기화, 실제 호스트 동작 및 플레이어 권한은 검증 범위 밖입니다.</li><li>DB·대시보드·GM 보고서에는 비공개 정보가 있습니다. 해당 수신자용으로 검증한 핸드아웃만 공유하세요. CSV 대조는 발송하거나 전달을 확정하지 않습니다.</li><li>예제는 합성 자료입니다. 실제 게임 운영이나 외부 사용은 이 예제로 검증하지 않았습니다.</li></ul></section>
     <section class="section sources" id="agent">

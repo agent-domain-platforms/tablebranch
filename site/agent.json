@@ -241,6 +241,67 @@
         ],
         "hold": "Review mismatched scope or unresolved CSV rows with the GM. Do not promote unconfirmed observations or expose reports to recipients. Host behavior and player permissions are not verified."
       }
+    },
+    {
+      "id": "gm-recap",
+      "goal": "Resume a solo or group campaign from one team’s recorded route and ruling history in a private Markdown note",
+      "setup": [
+        "tablebranch",
+        "campaign-demo",
+        "fog-harbor"
+      ],
+      "docs": "https://agent-domain-platforms.github.io/tablebranch/#gm-recap",
+      "source_example": "https://github.com/agent-domain-platforms/tablebranch/blob/1d4330149551d77546c38c022b8d11319e21a407/examples/gm-recap.md",
+      "command": "python gm_recap.py --db fog-harbor/campaign.sqlite --team cormorant --out-dir next-session",
+      "execution": {
+        "assets": [
+          {
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/tablebranch/1d4330149551d77546c38c022b8d11319e21a407/examples/gm_recap.py",
+            "save_as": "gm_recap.py",
+            "sha256": "0949cb6c38f7ea56ae1d52ff64b913e529f0ca600b6f1959c84c871a82901e31"
+          }
+        ],
+        "steps": [
+          {
+            "argv": [
+              "tablebranch",
+              "campaign-demo",
+              "fog-harbor"
+            ],
+            "expected_exit": 0,
+            "expected_json_subset": {
+              "unmet_branch": "condition_failure",
+              "branch_scene": "vault"
+            }
+          },
+          {
+            "argv": [
+              "python",
+              "gm_recap.py",
+              "--db",
+              "fog-harbor/campaign.sqlite",
+              "--team",
+              "cormorant",
+              "--out-dir",
+              "next-session"
+            ],
+            "expected_exit": 0,
+            "expected_markdown": {
+              "path": "next-session/gm-recap.md",
+              "gm_only": true,
+              "team": "cormorant",
+              "ordered_route": [
+                "visit-counter",
+                "door"
+              ],
+              "latest_ruling": {
+                "tide": "판독 성공"
+              }
+            }
+          }
+        ],
+        "hold": "Keep the note private. Check the GM ledger for exact rulings, signs and dice notation. The recap drops punctuation. A reused directory must cause exit 2. Use a fresh directory outside any vault. Open the note manually. No Obsidian plugin, sync or player sharing is involved."
+      }
     }
   ],
   "scope": {
@@ -249,7 +310,8 @@
       "brief",
       "simulation and approvals",
       "dashboard",
-      "journal and CSV artifacts"
+      "journal and CSV artifacts",
+      "Markdown recap"
     ],
     "verified": "synthetic offline examples",
     "unsupported": [
