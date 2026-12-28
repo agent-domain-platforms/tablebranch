@@ -21,4 +21,7 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://agent-domain-platforms.github.io/tablebranch/ja/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://agent-domain-platforms.github.io/tablebranch/" />
   </url>
+  <url>
+    <loc>https://agent-domain-platforms.github.io/tablebranch/obsidian-canvas/</loc>
+  </url>
 </urlset>

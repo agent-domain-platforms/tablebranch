@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Export a private tabletop RPG session to Obsidian Canvas | Tablebranch</title>
+  <meta name="description" content="Try a fictional JSON Canvas file. Use Tablebranch to put one party’s recorded moves and GM ruling history side by side in a local .canvas file.">
+  <link rel="canonical" href="https://agent-domain-platforms.github.io/tablebranch/obsidian-canvas/">
+  <link rel="alternate" type="application/json" href="../agent.json" title="Agent workflows">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .hash { overflow-wrap: anywhere; font-size: .82rem; }
+    .steps { padding-left: 1.2rem; }
+    .steps li { padding-block: .35rem; }
+    .ledger dd { overflow-wrap: anywhere; }
+    .section .workflow { align-items: start; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap mast">
+      <a class="logo" href="../"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Tablebranch</a>
+      <nav aria-label="Guide"><a href="#export">Run the example</a><a href="#check">Check the result</a><a href="../agent.json">Agent JSON</a></nav>
+      <nav class="languages" aria-label="Other language summaries"><a href="../ko/#gm-canvas" lang="ko">한국어</a><a href="../ja/#gm-canvas" lang="ja">日本語</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="support">Solo and group play · Session records</p>
+        <h1 id="title">A session recap for Obsidian Canvas</h1>
+        <p>Which route did the party take? Did the GM change a ruling? Keep one team’s recorded moves and ruling history in two columns. Try the fictional board first, then make one from a local Tablebranch campaign.</p>
+        <div class="actions">
+          <a class="button" href="gm-session.canvas" download>Download sample .canvas</a>
+          <a href="#export">Create a board</a>
+        </div>
+      </div>
+      <aside class="ledger" aria-label="Sample session">
+        <h2>Session 2 · Cormorant</h2>
+        <p>The party stopped in the vault. The GM resolved the last request.</p>
+        <dl>
+          <div><dt>First move</dt><dd>Square → Counter</dd></div>
+          <div><dt>Second move</dt><dd>Counter → Vault</dd></div>
+          <div><dt>Ruling</dt><dd>tide · <span lang="ko">판독 성공</span></dd></div>
+          <div><dt>File contents</dt><dd>7 text cards · 4 arrows</dd></div>
+        </dl>
+      </aside>
+    </section>
+    <section class="section" id="export">
+      <h2>Make the sample board locally</h2>
+      <p>Use a new private directory outside any shared or synced vault. Activate a Python 3.12+ virtual environment. Save these three files together using their original names. Check each SHA-256 on the original bytes and stop on any mismatch.</p>
+      <div class="workflow">
+        <div>
+          <h3>Files to verify</h3>
+          <ul class="steps">
+            <li><a href="https://github.com/agent-domain-platforms/tablebranch/releases/download/v0.2.0a1/tablebranch-0.2.0a1-py3-none-any.whl">Tablebranch 0.2.0a1 wheel</a><br><code class="hash">a58f87b35ae194d24e4fefcb7d2ad0bb1695ce5dc62f24ba129f7909c0a43bcd</code></li>
+            <li><a href="https://raw.githubusercontent.com/agent-domain-platforms/tablebranch/91096606d5c0411ab2365ee0fdd428558a4737ce/examples/gm_canvas.py" download>gm_canvas.py</a> · board writer<br><code class="hash">0c94471992104a113fc0fc6ecc3141383858dd0ec3a3d4167482aaa6754957e2</code></li>
+            <li><a href="https://raw.githubusercontent.com/agent-domain-platforms/tablebranch/91096606d5c0411ab2365ee0fdd428558a4737ce/examples/gm_recap.py" download>gm_recap.py</a> · feed reader<br><code class="hash">0949cb6c38f7ea56ae1d52ff64b913e529f0ca600b6f1959c84c871a82901e31</code></li>
+          </ul>
+          <p>Both scripts come from the same pinned source revision. The wheel provides the SDK and CLI.</p>
+        </div>
+        <div class="commands">
+          <h3>Install and export</h3>
+          <pre tabindex="0"><code>python -m pip install --no-index --no-deps tablebranch-0.2.0a1-py3-none-any.whl
+tablebranch capabilities
+tablebranch campaign-demo harbor-campaign
+python gm_canvas.py --db harbor-campaign/campaign.sqlite --team cormorant --out-dir next-session</code></pre>
+          <p>The demo creates <code>harbor-campaign</code>. The export creates one file in <code>next-session</code>. Each directory must be new. Stop on an unexpected exit or version.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="check">
+      <h2>Read the board</h2>
+      <ol class="steps">
+        <li>Open <code>next-session/gm-session.canvas</code> manually with a JSON Canvas reader. If you use Obsidian, copy only a reviewed file into a private vault. Keep real campaign data with the GM.</li>
+        <li>Follow the arrows down the left column from <code>visit-counter</code> to <code>door</code>. Rehearsals stay out of the recorded route.</li>
+        <li>Find the request and latest result for <code>tide</code> on the right. The numbers show feed order across both columns. Aligned cards may describe unrelated events.</li>
+      </ol>
+      <p>To try a revised ruling and a pending request, follow the <a href="https://github.com/agent-domain-platforms/tablebranch/blob/91096606d5c0411ab2365ee0fdd428558a4737ce/examples/gm-canvas.md">optional correction example</a> in a disposable campaign. Confirm each synthetic change separately. The next export goes in a fresh folder so the original stays available.</p>
+      <h3>Before using a real campaign</h3>
+      <p>Replace the database path and team ID in the export command. The script reads a temporary snapshot. An unknown team or a reused output folder causes exit 2. Keep temporary storage private. The script never needs your vault path.</p>
+      <p>Check the GM ledger before relying on a ruling. The board keeps plus and minus signs, simplifies other punctuation and shortens text beyond 96 characters. The format check covers text cards and arrows in <a href="https://jsoncanvas.org/spec/1.0/">JSON Canvas 1.0</a>. The example has been checked with fictional files. Rendering in the <a href="https://obsidian.md/help/plugins/canvas">Obsidian Canvas interface</a>, synchronization and live play remain unverified.</p>
+      <p><a href="../#gm-recap">Prefer a single Markdown note?</a> The note also drops signs in ruling text.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="https://github.com/agent-domain-platforms/tablebranch">Tablebranch on GitHub</a><span>v0.2.0a1 · MIT</span></footer>
+</body>
+</html>

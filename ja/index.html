@@ -103,6 +103,18 @@ python gm_recap.py --db fog-harbor/campaign.sqlite --team cormorant --out-dir ne
           <p class="support"><code>visit-counter</code> の次に <code>door</code> が続き、<code>tide</code> の最新結果が「판독 성공」と表示されます。毎回新しい出力先を使ってください。</p>
         </div>
       </article>
+      <article class="workflow" id="gm-canvas">
+        <div>
+          <h3>前回の移動と裁定を JSON Canvas で振り返る</h3>
+          <p>チーム別の移動記録と裁定を左右に並べ、訂正前の内容や未解決の依頼を確認します。実際の記録は GM 専用です。</p>
+          <p><a href="../obsidian-canvas/">Obsidian Canvas 用の出力手順（英語）</a> · <a href="../obsidian-canvas/gm-session.canvas" download>架空のセッションのサンプル</a></p>
+        </div>
+        <div class="commands">
+          <p class="support">別配布のスクリプトを二つとも同じ場所に保存し、ハッシュを照合してください。文章を短縮するため正確な裁定は台帳で確認します。アプリ上での表示は未検証です。 <a href="../agent.json">Agent JSON</a></p>
+          <pre tabindex="0"><code>tablebranch campaign-demo harbor-campaign
+python gm_canvas.py --db harbor-campaign/campaign.sqlite --team cormorant --out-dir next-session</code></pre>
+        </div>
+      </article>
     </section>
     <section class="section" id="limits"><h2>対応範囲</h2><ul class="limits"><li>ローカルファイルと明示した条件を扱います。選んだ経路と効果を検査し、プレイヤーの選択をすべて予測するものではありません。</li><li>Foundry v13 のワールド JournalEntry のテキスト JSON をオフラインで確認しました。Scene の移動、ライブ同期、実機での動作とプレイヤー権限は未検証です。</li><li>DB、ダッシュボード、GM 向けレポートは非公開です。対象者向けに検証した資料だけを共有してください。CSV 照合で配布や確認は行いません。</li><li>例は架空のデータです。実際のプレイや外部での利用はこの例では検証していません。</li></ul></section>
     <section class="section sources" id="agent">

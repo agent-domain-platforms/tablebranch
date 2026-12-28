@@ -302,6 +302,77 @@
         ],
         "hold": "Keep the note private. Check the GM ledger for exact rulings, signs and dice notation. The recap drops punctuation. A reused directory must cause exit 2. Use a fresh directory outside any vault. Open the note manually. No Obsidian plugin, sync or player sharing is involved."
       }
+    },
+    {
+      "id": "gm-canvas",
+      "goal": "Resume a tabletop RPG campaign using one team’s recorded moves and ruling history on a private JSON Canvas board",
+      "setup": [
+        "tablebranch",
+        "campaign-demo",
+        "harbor-campaign"
+      ],
+      "docs": "https://agent-domain-platforms.github.io/tablebranch/obsidian-canvas/",
+      "source_example": "https://github.com/agent-domain-platforms/tablebranch/blob/91096606d5c0411ab2365ee0fdd428558a4737ce/examples/gm-canvas.md",
+      "command": "python gm_canvas.py --db harbor-campaign/campaign.sqlite --team cormorant --out-dir next-session",
+      "sample": {
+        "url": "https://agent-domain-platforms.github.io/tablebranch/obsidian-canvas/gm-session.canvas",
+        "sha256": "5aa98c376c93fd8883a45e26af214f1ee48bad870c6b0a372aa7f15bf4b396de",
+        "scope": "Fictional campaign before optional corrections"
+      },
+      "execution": {
+        "assets": [
+          {
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/tablebranch/91096606d5c0411ab2365ee0fdd428558a4737ce/examples/gm_canvas.py",
+            "save_as": "gm_canvas.py",
+            "sha256": "0c94471992104a113fc0fc6ecc3141383858dd0ec3a3d4167482aaa6754957e2"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/agent-domain-platforms/tablebranch/91096606d5c0411ab2365ee0fdd428558a4737ce/examples/gm_recap.py",
+            "save_as": "gm_recap.py",
+            "sha256": "0949cb6c38f7ea56ae1d52ff64b913e529f0ca600b6f1959c84c871a82901e31"
+          }
+        ],
+        "steps": [
+          {
+            "argv": [
+              "tablebranch",
+              "campaign-demo",
+              "harbor-campaign"
+            ],
+            "expected_exit": 0,
+            "expected_json_subset": {
+              "unmet_branch": "condition_failure",
+              "branch_scene": "vault"
+            }
+          },
+          {
+            "argv": [
+              "python",
+              "gm_canvas.py",
+              "--db",
+              "harbor-campaign/campaign.sqlite",
+              "--team",
+              "cormorant",
+              "--out-dir",
+              "next-session"
+            ],
+            "expected_exit": 0,
+            "expected_canvas": {
+              "path": "next-session/gm-session.canvas",
+              "gm_only": true,
+              "team": "cormorant",
+              "nodes": 7,
+              "edges": 4,
+              "recorded_routes": [
+                "visit-counter",
+                "door"
+              ],
+              "latest_ruling_id": "tide"
+            }
+          }
+        ],
+        "hold": "Stop if the destination exists or the team is unknown. Use a fresh private folder outside any vault. Check exact rulings against the GM ledger. Text is simplified and truncated to 96 normalized characters. The board may contain spoilers. There is no live sync, player delivery or verified app session."
+      }
     }
   ],
   "scope": {
@@ -311,7 +382,8 @@
       "simulation and approvals",
       "dashboard",
       "journal and CSV artifacts",
-      "Markdown recap"
+      "Markdown recap",
+      "JSON Canvas board"
     ],
     "verified": "synthetic offline examples",
     "unsupported": [
