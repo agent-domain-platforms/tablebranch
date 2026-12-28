@@ -1,0 +1,108 @@
+{
+  "nodes": [
+    {
+      "type": "text",
+      "id": "n000000000000000",
+      "x": 0,
+      "y": 0,
+      "width": 1044,
+      "height": 195,
+      "text": "## GM ONLY · Team `cormorant`\n\nKeep this canvas private. Check the GM ledger for exact rulings. Text is simplified and limited to 96 characters. Check dice signs and any amendments. Read each column down. Numbers show feed order across columns.",
+      "color": "2"
+    },
+    {
+      "type": "text",
+      "id": "n000000000000001",
+      "x": 0,
+      "y": 240,
+      "width": 490,
+      "height": 95,
+      "text": "## Recorded movement",
+      "color": "5"
+    },
+    {
+      "type": "text",
+      "id": "n000000000000002",
+      "x": 554,
+      "y": 240,
+      "width": 490,
+      "height": 95,
+      "text": "## Rulings and corrections",
+      "color": "5"
+    },
+    {
+      "type": "text",
+      "id": "n000000000000003",
+      "x": 0,
+      "y": 390,
+      "width": 490,
+      "height": 318,
+      "text": "Session 2 · Feed 5 · `counter-play-1`\n\n**move** · `visit-counter`\n\n`square` → `counter`",
+      "color": "4"
+    },
+    {
+      "type": "text",
+      "id": "n000000000000004",
+      "x": 0,
+      "y": 772,
+      "width": 490,
+      "height": 318,
+      "text": "Session 2 · Feed 6 · `counter-play-2`\n\n**move** · `door`\n\n`counter` → `vault`",
+      "color": "4"
+    },
+    {
+      "type": "text",
+      "id": "n000000000000005",
+      "x": 554,
+      "y": 390,
+      "width": 490,
+      "height": 318,
+      "text": "Session 2 · Feed 7 · `tide`\n\n**request (earlier)**\n\n`대장의 소인을 판독할 수 있는가`",
+      "color": "6"
+    },
+    {
+      "type": "text",
+      "id": "n000000000000006",
+      "x": 554,
+      "y": 772,
+      "width": 490,
+      "height": 318,
+      "text": "Session 2 · Feed 8 · `tide`\n\n**result (latest)**\n\n`판독 성공`",
+      "color": "4"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e000000000000000",
+      "fromNode": "n000000000000001",
+      "toNode": "n000000000000003",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e000000000000001",
+      "fromNode": "n000000000000003",
+      "toNode": "n000000000000004",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e000000000000002",
+      "fromNode": "n000000000000002",
+      "toNode": "n000000000000005",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e000000000000003",
+      "fromNode": "n000000000000005",
+      "toNode": "n000000000000006",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "toEnd": "arrow"
+    }
+  ]
+}
